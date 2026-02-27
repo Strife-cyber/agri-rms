@@ -1,0 +1,39 @@
+@import '../shared-app.scss';
+
+.settings-grid {
+  display: grid;
+  gap: 2rem;
+}
+
+.settings-section {
+  h3 { font-size: 1rem; font-weight: 700; color: $slate-500; text-transform: uppercase; margin-bottom: 1rem; }
+}
+
+.settings-card {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 0.75rem;
+  border: 1px solid $slate-200;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.toggle-group {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 2rem;
+
+  .text {
+    strong { display: block; font-size: 0.875rem; color: $slate-900; }
+    p { font-size: 0.75rem; color: $slate-500; margin: 0.25rem 0 0 0; }
+  }
+
+  input[type="checkbox"] {
+    width: 2.5rem;
+    height: 1.25rem;
+    // Standard custom toggle switch styling would go here
+  }
+}

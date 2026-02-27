@@ -1,0 +1,83 @@
+<nav class="app-nav">
+  <div class="nav-container">
+    <div class="logo-group">
+      <div class="logo-icon">
+        <span class="material-symbols-outlined">agriculture</span>
+      </div>
+      <h1 class="logo-text">AgriRMS</h1>
+    </div>
+    <div class="nav-links">
+      <a routerLink="/dashboard">Tableau de bord</a>
+      <a class="active" routerLink="/farms">Exploitations</a>
+      <a routerLink="/plots">Parcelles</a>
+      <a routerLink="/activities">Activités</a>
+      <a routerLink="/stocks">Stocks</a>
+      <a routerLink="/reports">Analyses</a>
+    </div>
+    <div class="nav-actions">
+      <!-- Standard nav actions -->
+    </div>
+  </div>
+</nav>
+
+<main class="app-content">
+  <header class="content-header">
+    <div class="title-group">
+      <h2>Gestion des exploitations</h2>
+      <p>Gérez vos sites de production et leurs caractéristiques</p>
+    </div>
+    <div class="action-bar">
+      <input type="text" placeholder="Rechercher une exploitation..." class="form-input search-input">
+      <button class="btn-primary">
+        <span class="material-symbols-outlined">add_circle</span>
+        Nouvelle exploitation
+      </button>
+    </div>
+  </header>
+
+  <div class="farms-grid">
+    <div class="farm-card">
+      <div class="farm-image" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBJWlOB89b2NMw2YQCMZCMJBhoCJFzFrjRkRhFmNraYDdsEQJmNrEv9s_CTj_BGVC72nzxUu3Jb_gTF-YyG5vyIqR1pjXNcJB47SMi_WCEqObqwoo0ivXCKCEF8duFc2mVmOQUm2P3F_guMa-jCLD0_qF6Kg4-uo-aCjRQN1tpOtFTYepp13DLgT1uLfmE3npOoXCsereA1c-sc8K-F6oECYpg0v2BVB70JUY07g2THmRSE-QChsrHdhppqR4iYJ0b0iHnA3YEHoTk')">
+        <div class="overlay"></div>
+        <div class="farm-info-top">
+          <h3>Ferme Nord - Les Hauts</h3>
+          <p><span class="material-symbols-outlined">location_on</span> Saint-Quentin, Picardie</p>
+        </div>
+        <div class="status-chip success">Actif</div>
+      </div>
+      <div class="farm-body">
+        <div class="stats-row">
+          <div class="mini-stat">
+            <span class="label">Superficie</span>
+            <span class="value">245 ha</span>
+          </div>
+          <div class="mini-stat">
+            <span class="label">Parcelles</span>
+            <span class="value">12</span>
+          </div>
+        </div>
+        <div class="manager-box">
+          <div class="avatar">JD</div>
+          <div class="info">
+            <span class="label">Responsable</span>
+            <span class="name">Jean Dupont</span>
+          </div>
+        </div>
+        <div class="card-footer">
+          <div class="actions">
+            <button class="icon-btn"><span class="material-symbols-outlined">edit</span></button>
+            <button class="icon-btn"><span class="material-symbols-outlined">grid_view</span></button>
+          </div>
+          <button class="btn-link">Voir détails</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- More farm cards -->
+    <button class="add-farm-placeholder">
+      <div class="icon-box"><span class="material-symbols-outlined">add</span></div>
+      <h3>Ajouter une exploitation</h3>
+      <p>Configurez un nouveau site, ses parcelles et ses équipes.</p>
+    </button>
+  </div>
+</main>

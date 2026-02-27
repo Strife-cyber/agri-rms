@@ -1,0 +1,246 @@
+@import '../../styles.scss';
+
+// Layout & Global App Navigation
+.app-nav {
+  background-color: white;
+  border-bottom: 1px solid $slate-200;
+  height: 4rem;
+  padding: 0 1.5rem;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+
+  .nav-container {
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .logo-group {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+
+    .logo-icon {
+      height: 2.25rem;
+      width: 2.25rem;
+      background-color: $primary;
+      border-radius: 0.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      
+      span { color: white; font-size: 20px; }
+    }
+
+    .logo-text {
+      color: $slate-900;
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin: 0;
+    }
+  }
+
+  .nav-links {
+    display: none;
+    align-items: center;
+    gap: 1.5rem;
+
+    @media (min-width: 1024px) {
+      display: flex;
+    }
+
+    a {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: $slate-500;
+      text-decoration: none;
+      transition: color 0.2s;
+      padding: 1.25rem 0;
+
+      &:hover { color: $slate-900; }
+
+      &.active {
+        color: $primary;
+        border-bottom: 2px solid $primary;
+      }
+    }
+  }
+
+  .nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding-left: 1.5rem;
+    border-left: 1px solid $slate-200;
+
+    .notification-btn {
+      position: relative;
+      background: none;
+      border: none;
+      color: $slate-400;
+      cursor: pointer;
+      padding: 0.5rem;
+      border-radius: 9999px;
+
+      &:hover { background-color: $slate-100; color: $slate-600; }
+
+      .badge {
+        position: absolute;
+        top: 0.5rem;
+        right: 0.5rem;
+        height: 0.5rem;
+        width: 0.5rem;
+        background-color: #ef4444;
+        border-radius: 9999px;
+        border: 2px solid white;
+      }
+    }
+
+    .user-profile {
+      height: 2rem;
+      width: 2rem;
+      border-radius: 9999px;
+      overflow: hidden;
+      border: 1px solid $slate-300;
+
+      img { width: 100%; height: 100%; object-fit: cover; }
+    }
+  }
+}
+
+.app-content {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+
+  .content-header {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+
+    @media (min-width: 1024px) {
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+
+    .title-group {
+      h2 { font-size: 1.5rem; font-weight: 700; color: $slate-900; margin: 0; }
+      p { font-size: 0.875rem; color: $slate-500; margin: 0.25rem 0 0 0; }
+    }
+
+    .filter-bar, .action-bar {
+      display: flex;
+      gap: 0.75rem;
+      background: white;
+      padding: 0.5rem;
+      border-radius: 0.75rem;
+      border: 1px solid $slate-200;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+
+      .form-select, .form-input {
+        border: 1px solid $slate-200;
+        background-color: $slate-50;
+        font-size: 0.875rem;
+        font-weight: 500;
+        padding: 0.5rem 0.75rem;
+        border-radius: 0.5rem;
+        transition: all 0.2s;
+
+        &:focus { outline: none; border-color: $primary; background: white; }
+      }
+
+      .btn-primary {
+        background: $primary;
+        color: white;
+        border: none;
+        padding: 0.5rem 1rem;
+        border-radius: 0.5rem;
+        font-weight: 600;
+        font-size: 0.875rem;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+
+        &:hover { background: $primary-dark; }
+      }
+    }
+  }
+}
+
+.app-footer {
+  text-align: center;
+  padding: 2rem 0;
+  color: $slate-400;
+  font-size: 0.75rem;
+}
+
+// Table Styles
+.table-card {
+  background: white;
+  border-radius: 0.75rem;
+  border: 1px solid $slate-200;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+
+  .table-responsive {
+    overflow-x: auto;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+
+    thead {
+      background: $slate-50;
+      border-bottom: 1px solid $slate-200;
+
+      th {
+        padding: 1rem 1.5rem;
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: $slate-500;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+      }
+    }
+
+    tbody {
+      tr {
+        border-bottom: 1px solid $slate-100;
+        transition: background 0.2s;
+        &:hover { background: $slate-50; }
+        &:last-child { border-bottom: none; }
+      }
+
+      td {
+        padding: 1rem 1.5rem;
+        font-size: 0.875rem;
+        color: $slate-600;
+      }
+    }
+  }
+}
+
+.status-badge {
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+
+  &.success { background: rgba($primary, 0.1); color: $primary-dark; }
+  &.warning { background: rgba(#f59e0b, 0.1); color: #b45309; }
+  &.error { background: rgba($agri-red, 0.1); color: $agri-red; }
+}

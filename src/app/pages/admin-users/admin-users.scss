@@ -1,0 +1,37 @@
+@import '../shared-app.scss';
+
+.user-cell {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+
+  .avatar {
+    width: 2.5rem;
+    height: 2.5rem;
+    background: $agri-green;
+    color: $primary-dark;
+    border-radius: 9999px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.875rem;
+  }
+
+  .info {
+    display: flex;
+    flex-direction: column;
+    strong { color: $slate-900; font-size: 0.875rem; }
+    span { color: $slate-500; font-size: 0.75rem; }
+  }
+}
+
+.icon-btn {
+  background: none;
+  border: none;
+  color: $slate-400;
+  cursor: pointer;
+  padding: 0.25rem;
+  border-radius: 0.25rem;
+  &:hover { color: $primary; background: $agri-green; }
+}

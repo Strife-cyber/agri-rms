@@ -1,0 +1,72 @@
+<nav class="app-nav">
+  <div class="nav-container">
+    <div class="logo-group">
+      <div class="logo-icon">
+        <span class="material-symbols-outlined">agriculture</span>
+      </div>
+      <h1 class="logo-text">AgriRMS</h1>
+    </div>
+    <div class="nav-links">
+      <a routerLink="/dashboard">Tableau de bord</a>
+      <a routerLink="/farms">Exploitations</a>
+      <a routerLink="/plots">Parcelles</a>
+      <a routerLink="/activities">Activités</a>
+      <a routerLink="/stocks">Stocks</a>
+      <a class="active" routerLink="/admin-users">Utilisateurs</a>
+    </div>
+    <div class="nav-actions">
+      <!-- Standard nav actions -->
+    </div>
+  </div>
+</nav>
+
+<main class="app-content">
+  <header class="content-header">
+    <div class="title-group">
+      <h2>Administration Utilisateurs</h2>
+      <p>Gérez les accès et les permissions de vos collaborateurs</p>
+    </div>
+    <div class="action-bar">
+      <input type="text" placeholder="Rechercher un collaborateur..." class="form-input search-input">
+      <button class="btn-primary">
+        <span class="material-symbols-outlined">person_add</span>
+        Nouvel utilisateur
+      </button>
+    </div>
+  </header>
+
+  <div class="table-card">
+    <div class="table-responsive">
+      <table>
+        <thead>
+          <tr>
+            <th>Utilisateur</th>
+            <th>Rôle</th>
+            <th>Exploitation</th>
+            <th>Dernière connexion</th>
+            <th>Statut</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <div class="user-cell">
+                <div class="avatar">JD</div>
+                <div class="info">
+                  <strong>Jean Dupont</strong>
+                  <span>jean.dupont@entreprise.com</span>
+                </div>
+              </div>
+            </td>
+            <td>Manager d'exploitation</td>
+            <td>Ferme du Nord</td>
+            <td>Aujourd'hui, 10:45</td>
+            <td><span class="status-badge success">Actif</span></td>
+            <td><button class="icon-btn"><span class="material-symbols-outlined">settings</span></button></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</main>

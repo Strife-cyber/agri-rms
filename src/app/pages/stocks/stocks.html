@@ -1,0 +1,101 @@
+<nav class="app-nav">
+  <div class="nav-container">
+    <div class="logo-group">
+      <div class="logo-icon">
+        <span class="material-symbols-outlined">agriculture</span>
+      </div>
+      <h1 class="logo-text">AgriRMS</h1>
+    </div>
+    <div class="nav-links">
+      <a routerLink="/dashboard">Tableau de bord</a>
+      <a routerLink="/farms">Exploitations</a>
+      <a routerLink="/plots">Parcelles</a>
+      <a routerLink="/activities">Activités</a>
+      <a class="active" routerLink="/stocks">Stocks</a>
+      <a routerLink="/reports">Analyses</a>
+    </div>
+    <div class="nav-actions">
+      <!-- Standard nav actions -->
+    </div>
+  </div>
+</nav>
+
+<main class="app-content">
+  <header class="content-header">
+    <div class="title-group">
+      <h2>Gestion des Stocks</h2>
+      <p>Suivi des intrants et inventaire en temps réel</p>
+    </div>
+    <div class="action-bar">
+      <button class="btn-outline">
+        <span class="material-symbols-outlined">output</span>
+        Sortie de stock
+      </button>
+      <button class="btn-primary">
+        <span class="material-symbols-outlined">input</span>
+        Entrée de stock
+      </button>
+    </div>
+  </header>
+
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="card-header">
+        <p>Valeur Totale</p>
+        <span class="material-symbols-outlined">monetization_on</span>
+      </div>
+      <h3>42,850 €</h3>
+    </div>
+    <div class="stat-card alert">
+      <div class="card-header">
+        <p>Ruptures / Critique</p>
+        <span class="material-symbols-outlined">production_quantity_limits</span>
+      </div>
+      <h3>3</h3>
+    </div>
+    <div class="stat-card">
+      <div class="card-header">
+        <p>Commandes en cours</p>
+        <span class="material-symbols-outlined">local_shipping</span>
+      </div>
+      <h3>5</h3>
+    </div>
+  </div>
+
+  <div class="table-card">
+    <div class="table-filters">
+      <div class="search-box">
+        <span class="material-symbols-outlined">search</span>
+        <input type="text" placeholder="Rechercher un intrant, un site...">
+      </div>
+      <select class="form-select"><option>Tous les types</option></select>
+      <select class="form-select"><option>Tous les sites</option></select>
+    </div>
+    <div class="table-responsive">
+      <table>
+        <thead>
+          <tr>
+            <th>Intrant</th>
+            <th>Type</th>
+            <th>Site de Stockage</th>
+            <th class="text-right">Quantité</th>
+            <th class="text-right">Seuil</th>
+            <th>Statut</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Ammonitrate 33.5%</strong><br><small>Lot #458-A</small></td>
+            <td>Engrais</td>
+            <td>Hangar Nord</td>
+            <td class="text-right"><strong>850 kg</strong></td>
+            <td class="text-right">1,000 kg</td>
+            <td><span class="status-badge error">Critique</span></td>
+            <td><button class="icon-btn"><span class="material-symbols-outlined">more_vert</span></button></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</main>

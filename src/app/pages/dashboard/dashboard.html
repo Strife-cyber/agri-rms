@@ -1,0 +1,138 @@
+<nav class="app-nav">
+  <div class="nav-container">
+    <div class="logo-group">
+      <div class="logo-icon">
+        <span class="material-symbols-outlined">agriculture</span>
+      </div>
+      <h1 class="logo-text">AgriRMS</h1>
+    </div>
+    <div class="nav-links">
+      <a class="active" routerLink="/dashboard">Tableau de bord</a>
+      <a routerLink="/farms">Exploitations</a>
+      <a routerLink="/plots">Parcelles</a>
+      <a routerLink="/activities">Activités</a>
+      <a routerLink="/stocks">Stocks</a>
+      <a routerLink="/reports">Analyses</a>
+    </div>
+    <div class="nav-actions">
+      <button class="notification-btn">
+        <span class="material-symbols-outlined">notifications</span>
+        <span class="badge"></span>
+      </button>
+      <div class="user-profile">
+        <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDuy6R5yRxOYx23pL5VuuZkg9INWM3Bou2qTaxQyJ-Teu3H89nI8SS-uIhYK23Cy5vsJC8rXVP4z-U1lWOdq056DashTs0h6KfDGTMoEcyFhK9DTwJYzm_zyVjFq2Srj3DZ-rjVuUmahEWlDcqvmwVaZTiN7hcyXR31OPIZx_RfN6HrcSV2NO6ZrTaUNjFJHWYLI1Ehm6_aNrFs5XGt5NPYe2dHC46wVjTjwCSgb1ql1WUyzeAnpz1kKgZH4Rt1UOOxOhb_KgEcs2k" alt="User">
+      </div>
+    </div>
+  </div>
+</nav>
+
+<main class="app-content">
+  <header class="content-header">
+    <div class="title-group">
+      <h2>Dashboard Global</h2>
+      <p>Vue d'ensemble des opérations et performances</p>
+    </div>
+    <div class="filter-bar">
+      <select class="form-select"><option>Site / Exploitation</option></select>
+      <select class="form-select"><option>Culture</option></select>
+      <select class="form-select"><option>Saison</option></select>
+      <button class="btn-refresh"><span class="material-symbols-outlined">refresh</span></button>
+    </div>
+  </header>
+
+  <section class="stats-grid">
+    <div class="stat-card">
+      <div class="card-header">
+        <p>Rendement Moyen</p>
+        <span class="material-symbols-outlined">trending_up</span>
+      </div>
+      <h3>8.4 t/ha</h3>
+      <div class="trend positive">+5.2%</div>
+    </div>
+    <div class="stat-card">
+      <div class="card-header">
+        <p>Coût Production</p>
+        <span class="material-symbols-outlined">payments</span>
+      </div>
+      <h3>845 €/ha</h3>
+    </div>
+    <div class="stat-card">
+      <div class="card-header">
+        <p>Marge Estimée</p>
+        <span class="material-symbols-outlined">savings</span>
+      </div>
+      <h3>320 €/ha</h3>
+      <div class="trend positive">+1.8%</div>
+    </div>
+    <div class="stat-card">
+      <div class="card-header">
+        <p>Parcelles Actives</p>
+        <span class="material-symbols-outlined">grid_view</span>
+      </div>
+      <h3>24</h3>
+    </div>
+    <div class="stat-card">
+      <div class="card-header">
+        <p>Volume Récolté</p>
+        <span class="material-symbols-outlined">agriculture</span>
+      </div>
+      <h3>1,240 t</h3>
+    </div>
+    <div class="stat-card alert">
+      <div class="card-header">
+        <p>Intrants Critiques</p>
+        <span class="material-symbols-outlined">warning</span>
+      </div>
+      <h3>3</h3>
+      <div class="trend negative">Stocks bas</div>
+    </div>
+  </section>
+
+  <div class="main-grid">
+    <div class="left-col">
+      <div class="chart-card">
+        <h3>Évolution du Rendement (t/ha)</h3>
+        <div class="chart-placeholder">
+          <!-- SVG Chart logic -->
+        </div>
+      </div>
+      <div class="chart-card">
+        <h3>Comparaison Inter-Saisons</h3>
+        <div class="chart-placeholder bar">
+          <!-- Bar chart logic -->
+        </div>
+      </div>
+    </div>
+    <div class="right-col">
+      <div class="map-card">
+        <div class="map-header">
+          <h3>Carte des Parcelles</h3>
+          <p>Vue satellite temps-réel</p>
+        </div>
+        <div class="map-container">
+          <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuBJWlOB89b2NMw2YQCMZCMJBhoCJFzFrjRkRhFmNraYDdsEQJmNrEv9s_CTj_BGVC72nzxUu3Jb_gTF-YyG5vyIqR1pjXNcJB47SMi_WCEqObqwoo0ivXCKCEF8duFc2mVmOQUm2P3F_guMa-jCLD0_qF6Kg4-uo-aCjRQN1tpOtFTYepp13DLgT1uLfmE3npOoXCsereA1c-sc8K-F6oECYpg0v2BVB70JUY07g2THmRSE-QChsrHdhppqR4iYJ0b0iHnA3YEHoTk" alt="Map">
+        </div>
+      </div>
+      <div class="alerts-card">
+        <div class="alerts-header">
+          <h3>Centre d'alertes</h3>
+          <span class="count">3 Nouveaux</span>
+        </div>
+        <div class="alerts-list">
+          <div class="alert-item critical">
+            <span class="material-symbols-outlined">water_drop</span>
+            <div class="alert-info">
+              <h4>Manque d'eau critique</h4>
+              <p>Parcelle B4 - Humidité sol &lt; 15%</p>
+            </div>
+          </div>
+          <!-- More alerts -->
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="app-footer">
+  <p>© 2024 AgriRMS • Plateforme de gestion agricole sécurisée v2.1</p>
+</footer>

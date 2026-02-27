@@ -1,0 +1,109 @@
+<nav class="app-nav">
+  <div class="nav-container">
+    <div class="logo-group">
+      <div class="logo-icon">
+        <span class="material-symbols-outlined">agriculture</span>
+      </div>
+      <h1 class="logo-text">AgriRMS</h1>
+    </div>
+    <div class="nav-links">
+      <a routerLink="/dashboard">Tableau de bord</a>
+      <a routerLink="/farms">Exploitations</a>
+      <a routerLink="/plots">Parcelles</a>
+      <a routerLink="/activities">Activités</a>
+      <a routerLink="/stocks">Stocks</a>
+      <a class="active" routerLink="/reports">Analyses</a>
+    </div>
+    <div class="nav-actions">
+      <!-- Standard nav actions -->
+    </div>
+  </div>
+</nav>
+
+<main class="app-content">
+  <header class="content-header">
+    <div class="title-group">
+      <h2>Reporting & Rapports</h2>
+      <p>Générez et analysez les performances de vos exploitations.</p>
+    </div>
+    <div class="action-bar">
+      <button class="btn-outline">
+        <span class="material-symbols-outlined">download</span>
+        Exporter
+      </button>
+      <button class="btn-primary">
+        <span class="material-symbols-outlined">play_arrow</span>
+        Générer le rapport
+      </button>
+    </div>
+  </header>
+
+  <div class="filter-card">
+    <div class="filter-grid">
+      <div class="filter-group">
+        <label>Type de rapport</label>
+        <select class="form-select"><option>Performance Récolte</option></select>
+      </div>
+      <div class="filter-group">
+        <label>Exploitation</label>
+        <select class="form-select"><option>Toutes</option></select>
+      </div>
+      <div class="filter-group">
+        <label>Culture</label>
+        <select class="form-select"><option>Toutes</option></select>
+      </div>
+      <div class="filter-group">
+        <label>Saison</label>
+        <select class="form-select"><option>2024</option></select>
+      </div>
+    </div>
+  </div>
+
+  <section class="stats-grid">
+    <div class="stat-card">
+      <div class="card-header"><p>Volume Récolté</p><span class="material-symbols-outlined">inventory_2</span></div>
+      <h3>12,450 T</h3>
+      <div class="trend positive">+5.2%</div>
+    </div>
+    <div class="stat-card">
+      <div class="card-header"><p>Rendement Moyen</p><span class="material-symbols-outlined">eco</span></div>
+      <h3>8.4 t/ha</h3>
+      <div class="trend positive">+1.8%</div>
+    </div>
+    <div class="stat-card">
+      <div class="card-header"><p>Coût Estimé</p><span class="material-symbols-outlined">euro</span></div>
+      <h3>45.2 k€</h3>
+    </div>
+    <div class="stat-card alert">
+      <div class="card-header"><p>Anomalies</p><span class="material-symbols-outlined">error</span></div>
+      <h3>3</h3>
+    </div>
+  </section>
+
+  <div class="table-card">
+    <div class="table-responsive">
+      <table>
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Site</th>
+            <th>Culture</th>
+            <th>Indicateur</th>
+            <th class="text-right">Valeur</th>
+            <th class="text-right">Tendance</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>05 Oct 2024</td>
+            <td><strong>Ferme du Nord</strong></td>
+            <td>Blé Tendre</td>
+            <td>Rendement Moyen</td>
+            <td class="text-right"><strong>8.2 t/ha</strong></td>
+            <td class="text-right"><span class="status-badge success">+2.5%</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</main>

@@ -1,0 +1,97 @@
+<nav class="app-nav">
+  <div class="nav-container">
+    <div class="logo-group">
+      <div class="logo-icon">
+        <span class="material-symbols-outlined">agriculture</span>
+      </div>
+      <h1 class="logo-text">AgriRMS</h1>
+    </div>
+    <div class="nav-links">
+      <a routerLink="/dashboard">Tableau de bord</a>
+      <a routerLink="/farms">Exploitations</a>
+      <a routerLink="/plots">Parcelles</a>
+      <a class="active" routerLink="/activities">Activités</a>
+      <a routerLink="/stocks">Stocks</a>
+      <a routerLink="/reports">Analyses</a>
+    </div>
+    <div class="nav-actions">
+      <!-- Standard nav actions -->
+    </div>
+  </div>
+</nav>
+
+<main class="app-content">
+  <header class="content-header">
+    <div class="title-group">
+      <h2>Journal des Activités Terrain</h2>
+      <p>Suivi détaillé des opérations et interventions sur parcelles</p>
+    </div>
+    <div class="action-bar">
+      <button class="btn-primary">
+        <span class="material-symbols-outlined">add</span>
+        Nouvelle activité
+      </button>
+    </div>
+  </header>
+
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="card-header">
+        <p>À valider</p>
+        <span class="material-symbols-outlined">pending_actions</span>
+      </div>
+      <h3>5</h3>
+    </div>
+    <div class="stat-card">
+      <div class="card-header">
+        <p>En cours</p>
+        <span class="material-symbols-outlined">sync</span>
+      </div>
+      <h3>12</h3>
+    </div>
+    <div class="stat-card">
+      <div class="card-header">
+        <p>Terminées (Mois)</p>
+        <span class="material-symbols-outlined">check_circle</span>
+      </div>
+      <h3>48</h3>
+    </div>
+  </div>
+
+  <div class="table-card">
+    <div class="table-filters">
+      <div class="search-box">
+        <span class="material-symbols-outlined">search</span>
+        <input type="text" placeholder="Rechercher une parcelle, un agent...">
+      </div>
+      <select class="form-select"><option>Ce mois</option></select>
+      <select class="form-select"><option>Tous types</option></select>
+    </div>
+    <div class="table-responsive">
+      <table>
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Parcelle</th>
+            <th>Activité</th>
+            <th>Agent</th>
+            <th>Notes</th>
+            <th>Statut</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Aujourd'hui, 08:30</td>
+            <td><strong>Nord-B4</strong><br><small>Blé Tendre</small></td>
+            <td>Traitement Phyto</td>
+            <td>Jean Dupont</td>
+            <td>Fongicide X200</td>
+            <td><span class="status-badge warning">En cours</span></td>
+            <td><button class="icon-btn"><span class="material-symbols-outlined">more_vert</span></button></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</main>

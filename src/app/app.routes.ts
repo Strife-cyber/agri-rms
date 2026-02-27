@@ -1,24 +1,38 @@
 import { Routes } from '@angular/router';
 import { LandingComponent } from './pages/landing/landing';
 import { SignupComponent } from './pages/signup/signup';
+import { LoginComponent } from './pages/login/login';
 import { ContactComponent } from './pages/contact/contact';
+import { FeaturesComponent } from './pages/features/features';
+import { ModulesComponent } from './pages/modules/modules';
+import { SecurityComponent } from './pages/security/security';
+import { DashboardComponent } from './pages/dashboard/dashboard';
+import { FarmsComponent } from './pages/farms/farms';
+import { PlotsComponent } from './pages/plots/plots';
+import { ActivitiesComponent } from './pages/activities/activities';
+import { StocksComponent } from './pages/stocks/stocks';
+import { ReportsComponent } from './pages/reports/reports';
+import { AiForecastComponent } from './pages/ai-forecast/ai-forecast';
+import { AdminUsersComponent } from './pages/admin-users/admin-users';
+import { SettingsComponent } from './pages/settings/settings';
 import { NotFoundComponent } from './pages/not-found/not-found';
 
 export const routes: Routes = [
-  {
-    path: '',
-    component: LandingComponent,
-  },
-  {
-    path: 'signup',
-    component: SignupComponent,
-  },
-  {
-    path: 'contact',
-    component: ContactComponent,
-  },
-  {
-    path: '**',
-    component: NotFoundComponent,
-  },
+  { path: '', component: LandingComponent },
+  { path: 'signup', component: SignupComponent },
+  { path: 'login', component: LoginComponent },
+  { path: 'contact', component: ContactComponent },
+  { path: 'features', component: FeaturesComponent },
+  { path: 'modules', component: ModulesComponent },
+  { path: 'security', component: SecurityComponent },
+  { path: 'dashboard', component: DashboardComponent },
+  { path: 'farms', component: FarmsComponent },
+  { path: 'plots', component: PlotsComponent },
+  { path: 'activities', component: ActivitiesComponent },
+  { path: 'stocks', component: StocksComponent },
+  { path: 'reports', component: ReportsComponent },
+  { path: 'ai-forecast', component: AiForecastComponent },
+  { path: 'admin-users', component: AdminUsersComponent },
+  { path: 'settings', component: SettingsComponent },
+  { path: '**', component: NotFoundComponent },
 ];

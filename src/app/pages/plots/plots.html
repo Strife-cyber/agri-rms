@@ -1,0 +1,67 @@
+<nav class="app-nav">
+  <div class="nav-container">
+    <div class="logo-group">
+      <div class="logo-icon">
+        <span class="material-symbols-outlined">agriculture</span>
+      </div>
+      <h1 class="logo-text">AgriRMS</h1>
+    </div>
+    <div class="nav-links">
+      <a routerLink="/dashboard">Tableau de bord</a>
+      <a routerLink="/farms">Exploitations</a>
+      <a class="active" routerLink="/plots">Parcelles</a>
+      <a routerLink="/activities">Activités</a>
+      <a routerLink="/stocks">Stocks</a>
+      <a routerLink="/reports">Analyses</a>
+    </div>
+    <div class="nav-actions">
+      <!-- Standard nav actions -->
+    </div>
+  </div>
+</nav>
+
+<main class="app-content">
+  <header class="content-header">
+    <div class="title-group">
+      <h2>Gestion des parcelles</h2>
+      <p>Suivi détaillé de vos surfaces cultivables</p>
+    </div>
+    <div class="action-bar">
+      <select class="form-select"><option>Toutes les exploitations</option></select>
+      <button class="btn-primary">
+        <span class="material-symbols-outlined">add_location_alt</span>
+        Nouvelle parcelle
+      </button>
+    </div>
+  </header>
+
+  <div class="table-card">
+    <div class="table-responsive">
+      <table>
+        <thead>
+          <tr>
+            <th>Nom / ID</th>
+            <th>Exploitation</th>
+            <th>Culture</th>
+            <th>Superficie</th>
+            <th>Dernière Activité</th>
+            <th>Statut</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Nord-B4</strong></td>
+            <td>Ferme du Nord</td>
+            <td>Blé Tendre</td>
+            <td>12.5 ha</td>
+            <td>Traitement Phyto (Hier)</td>
+            <td><span class="status-badge success">En culture</span></td>
+            <td><button class="icon-btn"><span class="material-symbols-outlined">more_vert</span></button></td>
+          </tr>
+          <!-- More rows -->
+        </tbody>
+      </table>
+    </div>
+  </div>
+</main>

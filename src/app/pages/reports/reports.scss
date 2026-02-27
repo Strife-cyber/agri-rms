@@ -1,0 +1,77 @@
+@import '../shared-app.scss';
+
+.filter-card {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 0.75rem;
+  border: 1px solid $slate-200;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  margin-bottom: 2rem;
+
+  .filter-grid {
+    display: grid;
+    grid-template-cols: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    label { font-size: 0.75rem; font-weight: 700; color: $slate-500; text-transform: uppercase; }
+    .form-select { width: 100%; border: 1px solid $slate-200; background: $slate-50; padding: 0.5rem; border-radius: 0.5rem; }
+  }
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-cols: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+
+  .stat-card {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 0.75rem;
+    border: 1px solid $slate-200;
+    
+    &.alert { border-color: $agri-red; h3 { color: $agri-red; } }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+      p { font-size: 0.75rem; font-weight: 600; color: $slate-500; text-transform: uppercase; margin: 0; }
+      span { font-size: 1.25rem; color: $primary; }
+    }
+
+    h3 { font-size: 1.75rem; font-weight: 800; color: $slate-900; margin: 0; }
+    
+    .trend {
+      font-size: 0.75rem;
+      font-weight: 700;
+      margin-top: 0.5rem;
+      padding: 0.125rem 0.5rem;
+      border-radius: 9999px;
+      width: fit-content;
+      &.positive { background: rgba($primary, 0.1); color: $primary-dark; }
+    }
+  }
+}
+
+.text-right { text-align: right; }
+
+.btn-outline {
+  background: white;
+  border: 1px solid $slate-300;
+  color: $slate-700;
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  &:hover { background: $slate-50; }
+}

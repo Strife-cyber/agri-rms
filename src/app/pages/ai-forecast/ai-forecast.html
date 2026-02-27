@@ -1,0 +1,61 @@
+<nav class="app-nav">
+  <div class="nav-container">
+    <div class="logo-group">
+      <div class="logo-icon">
+        <span class="material-symbols-outlined">agriculture</span>
+      </div>
+      <h1 class="logo-text">AgriRMS</h1>
+    </div>
+    <div class="nav-links">
+      <a routerLink="/dashboard">Tableau de bord</a>
+      <a routerLink="/farms">Exploitations</a>
+      <a routerLink="/plots">Parcelles</a>
+      <a routerLink="/activities">Activités</a>
+      <a routerLink="/stocks">Stocks</a>
+      <a class="active" routerLink="/ai-forecast">Analyses IA</a>
+    </div>
+    <div class="nav-actions">
+      <!-- Standard nav actions -->
+    </div>
+  </div>
+</nav>
+
+<main class="app-content">
+  <header class="content-header">
+    <div class="title-group">
+      <h2>Prévisions de rendement IA</h2>
+      <p>Modèles prédictifs basés sur l'intelligence artificielle et les données historiques</p>
+    </div>
+    <div class="action-bar">
+      <button class="btn-primary">
+        <span class="material-symbols-outlined">psychology</span>
+        Lancer une analyse
+      </button>
+    </div>
+  </header>
+
+  <div class="ai-hero">
+    <div class="hero-text">
+      <h3>Optimisation de la récolte</h3>
+      <p>Nos algorithmes analysent les cycles météo, l'état des sols et les données de croissance pour vous fournir des estimations précises.</p>
+    </div>
+    <div class="ai-status">
+      <div class="status-indicator">
+        <div class="pulse"></div>
+        <span>IA Connectée - Modèle V3.2</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="forecast-grid">
+    <div class="forecast-card">
+      <h3>Rendement Prévu (Blé)</h3>
+      <div class="forecast-value">
+        <span class="number">8.7</span>
+        <span class="unit">t/ha</span>
+      </div>
+      <div class="confidence">Indice de confiance : <strong>94%</strong></div>
+    </div>
+    <!-- More forecast cards -->
+  </div>
+</main>

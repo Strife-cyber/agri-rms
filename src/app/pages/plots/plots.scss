@@ -1,0 +1,11 @@
+@import '../shared-app.scss';
+
+.icon-btn {
+  background: none;
+  border: none;
+  color: $slate-400;
+  cursor: pointer;
+  padding: 0.25rem;
+  border-radius: 0.25rem;
+  &:hover { color: $primary; background: $agri-green; }
+}

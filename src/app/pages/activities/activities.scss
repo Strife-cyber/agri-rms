@@ -1,0 +1,28 @@
+@import '../shared-app.scss';
+
+.table-filters {
+  padding: 1rem 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+  border-bottom: 1px solid $slate-100;
+
+  .search-box {
+    flex: 1;
+    min-width: 240px;
+    position: relative;
+    span { position: absolute; left: 0.75rem; top: 50%; transform: translateY(-50%); color: $slate-400; }
+    input { width: 100%; padding: 0.5rem 0.75rem 0.5rem 2.5rem; border: 1px solid $slate-200; border-radius: 0.5rem; background: $slate-50; }
+  }
+}
+
+.icon-btn {
+  background: none;
+  border: none;
+  color: $slate-400;
+  cursor: pointer;
+  padding: 0.25rem;
+  border-radius: 0.25rem;
+  &:hover { color: $primary; background: $agri-green; }
+}
