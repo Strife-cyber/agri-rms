@@ -89,6 +89,17 @@
     .card-body {
       padding: 2rem;
 
+      .error-alert {
+        background-color: #fee2e2;
+        color: #b91c1c;
+        padding: 0.75rem;
+        border-radius: 0.5rem;
+        font-size: 0.875rem;
+        margin-bottom: 1.5rem;
+        text-align: center;
+        border: 1px solid #fecaca;
+      }
+
       .signup-form {
         display: flex;
         flex-direction: column;

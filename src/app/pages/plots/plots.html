@@ -41,7 +41,6 @@
         <thead>
           <tr>
             <th>Nom / ID</th>
-            <th>Exploitation</th>
             <th>Culture</th>
             <th>Superficie</th>
             <th>Dernière Activité</th>
@@ -50,16 +49,22 @@
           </tr>
         </thead>
         <tbody>
-          <tr>
-            <td><strong>Nord-B4</strong></td>
-            <td>Ferme du Nord</td>
-            <td>Blé Tendre</td>
-            <td>12.5 ha</td>
-            <td>Traitement Phyto (Hier)</td>
-            <td><span class="status-badge success">En culture</span></td>
-            <td><button class="icon-btn"><span class="material-symbols-outlined">more_vert</span></button></td>
-          </tr>
-          <!-- More rows -->
+          @if (isLoading()) {
+            <tr><td colspan="6" class="text-center">Chargement des parcelles...</td></tr>
+          } @else {
+            @for (plot of plots(); track plot.id) {
+              <tr>
+                <td><strong>{{ plot.name }}</strong></td>
+                <td>{{ plot.culture }}</td>
+                <td>{{ plot.surface }} ha</td>
+                <td>{{ plot.last_activity }}</td>
+                <td><span class="status-badge success">En culture</span></td>
+                <td><button class="icon-btn"><span class="material-symbols-outlined">more_vert</span></button></td>
+              </tr>
+            } @empty {
+              <tr><td colspan="6" class="text-center">Aucune parcelle trouvée.</td></tr>
+            }
+          }
         </tbody>
       </table>
     </div>

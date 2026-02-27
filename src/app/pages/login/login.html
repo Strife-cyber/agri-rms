@@ -17,12 +17,17 @@
 
     <div class="card-body">
       <h2 class="form-title">Connexion à la plateforme AgriRMS</h2>
-      <form class="login-form">
+      
+      @if (errorMessage()) {
+        <div class="error-alert">{{ errorMessage() }}</div>
+      }
+
+      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="login-form">
         <div class="form-group">
           <label for="username">Identifiant</label>
           <div class="input-with-icon">
             <span class="material-symbols-outlined icon">person</span>
-            <input type="text" id="username" placeholder="Email ou nom d'utilisateur" class="form-control">
+            <input type="text" id="username" formControlName="username" placeholder="Email ou nom d'utilisateur" class="form-control">
           </div>
         </div>
 
@@ -32,7 +37,7 @@
           </div>
           <div class="input-with-icon-right">
             <span class="material-symbols-outlined icon-left">lock</span>
-            <input type="password" id="password" placeholder="••••••••" class="form-control">
+            <input type="password" id="password" formControlName="password" placeholder="••••••••" class="form-control">
             <button type="button" class="icon-toggle">
               <span class="material-symbols-outlined">visibility</span>
             </button>
@@ -42,9 +47,13 @@
           </div>
         </div>
 
-        <button type="submit" class="btn btn-primary">
-          Se connecter
-          <span class="material-symbols-outlined">arrow_forward</span>
+        <button type="submit" class="btn btn-primary" [disabled]="isLoading() || loginForm.invalid">
+          @if (isLoading()) {
+            Connexion en cours...
+          } @else {
+            Se connecter
+            <span class="material-symbols-outlined">arrow_forward</span>
+          }
         </button>
       </form>
     </div>

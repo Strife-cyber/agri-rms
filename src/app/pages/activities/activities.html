@@ -81,15 +81,29 @@
           </tr>
         </thead>
         <tbody>
-          <tr>
-            <td>Aujourd'hui, 08:30</td>
-            <td><strong>Nord-B4</strong><br><small>Blé Tendre</small></td>
-            <td>Traitement Phyto</td>
-            <td>Jean Dupont</td>
-            <td>Fongicide X200</td>
-            <td><span class="status-badge warning">En cours</span></td>
-            <td><button class="icon-btn"><span class="material-symbols-outlined">more_vert</span></button></td>
-          </tr>
+          @if (isLoading()) {
+            <tr><td colspan="7" class="text-center">Chargement des activités...</td></tr>
+          } @else {
+            @for (activity of activities(); track activity.id) {
+              <tr>
+                <td>{{ activity.date }}</td>
+                <td><strong>{{ activity.plot_name }}</strong></td>
+                <td>{{ activity.type }}</td>
+                <td>{{ activity.operator }}</td>
+                <td>{{ activity.notes }}</td>
+                <td>
+                  <span class="status-badge" [class.warning]="activity.status === 'in_progress'" 
+                        [class.success]="activity.status === 'completed'"
+                        [class.pending]="activity.status === 'pending'">
+                    {{ activity.status === 'in_progress' ? 'En cours' : activity.status === 'completed' ? 'Terminée' : 'À valider' }}
+                  </span>
+                </td>
+                <td><button class="icon-btn"><span class="material-symbols-outlined">more_vert</span></button></td>
+              </tr>
+            } @empty {
+              <tr><td colspan="7" class="text-center">Aucune activité trouvée.</td></tr>
+            }
+          }
         </tbody>
       </table>
     </div>

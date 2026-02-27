@@ -16,7 +16,10 @@
     </div>
 
     <div class="card-body">
-      <form class="signup-form">
+      @if (errorMessage()) {
+        <div class="error-alert">{{ errorMessage() }}</div>
+      }
+      <form [formGroup]="signupForm" (ngSubmit)="onSubmit()" class="signup-form">
         <!-- Informations personnelles -->
         <section class="form-section">
           <div class="section-header">
@@ -26,11 +29,11 @@
           <div class="grid-row">
             <div class="form-group">
               <label for="lastname">Nom</label>
-              <input type="text" id="lastname" placeholder="Dupont" class="form-control">
+              <input type="text" id="lastname" formControlName="lastname" placeholder="Dupont" class="form-control">
             </div>
             <div class="form-group">
               <label for="firstname">Prénom</label>
-              <input type="text" id="firstname" placeholder="Jean" class="form-control">
+              <input type="text" id="firstname" formControlName="firstname" placeholder="Jean" class="form-control">
             </div>
           </div>
           <div class="grid-row">
@@ -38,14 +41,14 @@
               <label for="email">Email professionnel</label>
               <div class="input-with-icon">
                 <span class="material-symbols-outlined icon">mail</span>
-                <input type="email" id="email" placeholder="jean.dupont@entreprise.com" class="form-control">
+                <input type="email" id="email" formControlName="email" placeholder="jean.dupont@entreprise.com" class="form-control">
               </div>
             </div>
             <div class="form-group">
               <label for="phone">Numéro de téléphone</label>
               <div class="input-with-icon">
                 <span class="material-symbols-outlined icon">phone</span>
-                <input type="tel" id="phone" placeholder="06 12 34 56 78" class="form-control">
+                <input type="tel" id="phone" formControlName="phone" placeholder="06 12 34 56 78" class="form-control">
               </div>
             </div>
           </div>
@@ -60,7 +63,7 @@
           <div class="grid-row">
             <div class="form-group">
               <label for="role">Rôle utilisateur</label>
-              <select id="role" class="form-control">
+              <select id="role" formControlName="role" class="form-control">
                 <option value="" disabled selected>Sélectionnez un rôle</option>
                 <option value="super-admin">Super-Administrateur</option>
                 <option value="direction">Direction</option>
@@ -70,7 +73,7 @@
             </div>
             <div class="form-group">
               <label for="job">Fonction</label>
-              <select id="job" class="form-control">
+              <select id="job" formControlName="job" class="form-control">
                 <option value="" disabled selected>Sélectionnez une fonction</option>
                 <option value="agronomist">Agronome</option>
                 <option value="logistics">Responsable Logistique</option>
@@ -82,7 +85,7 @@
           <div class="grid-row">
             <div class="form-group">
               <label for="farm">Exploitation associée</label>
-              <select id="farm" class="form-control">
+              <select id="farm" formControlName="farm" class="form-control">
                 <option value="" disabled selected>Sélectionnez une exploitation</option>
                 <option value="north">Ferme du Nord</option>
                 <option value="south">Vignoble Sud</option>
@@ -91,7 +94,7 @@
             </div>
             <div class="form-group">
               <label for="subsidiary">Filiale</label>
-              <select id="subsidiary" class="form-control">
+              <select id="subsidiary" formControlName="subsidiary" class="form-control">
                 <option value="" disabled selected>Sélectionnez une filiale</option>
                 <option value="france">AgriRMS France</option>
                 <option value="spain">AgriRMS Espagne</option>
@@ -113,7 +116,7 @@
                 <label for="password">Mot de passe</label>
                 <div class="input-with-icon-right">
                   <span class="material-symbols-outlined icon-left">lock</span>
-                  <input type="password" id="password" placeholder="••••••••" class="form-control">
+                  <input type="password" id="password" formControlName="password" placeholder="••••••••" class="form-control">
                   <button type="button" class="icon-toggle">
                     <span class="material-symbols-outlined">visibility</span>
                   </button>
@@ -127,7 +130,7 @@
                 <label for="confirm_password">Confirmation</label>
                 <div class="input-with-icon">
                   <span class="material-symbols-outlined icon">lock_reset</span>
-                  <input type="password" id="confirm_password" placeholder="••••••••" class="form-control">
+                  <input type="password" id="confirm_password" formControlName="confirm_password" placeholder="••••••••" class="form-control">
                 </div>
               </div>
             </div>
@@ -144,9 +147,13 @@
         </section>
 
         <div class="form-actions">
-          <button type="submit" class="btn btn-primary">
-            Créer le compte
-            <span class="material-symbols-outlined">person_add</span>
+          <button type="submit" class="btn btn-primary" [disabled]="isLoading() || signupForm.invalid">
+            @if (isLoading()) {
+              Inscription en cours...
+            } @else {
+              Créer le compte
+              <span class="material-symbols-outlined">person_add</span>
+            }
           </button>
           <a routerLink="/" class="btn-link">Annuler</a>
         </div>

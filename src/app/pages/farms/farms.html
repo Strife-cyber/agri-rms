@@ -36,44 +36,49 @@
   </header>
 
   <div class="farms-grid">
-    <div class="farm-card">
-      <div class="farm-image" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBJWlOB89b2NMw2YQCMZCMJBhoCJFzFrjRkRhFmNraYDdsEQJmNrEv9s_CTj_BGVC72nzxUu3Jb_gTF-YyG5vyIqR1pjXNcJB47SMi_WCEqObqwoo0ivXCKCEF8duFc2mVmOQUm2P3F_guMa-jCLD0_qF6Kg4-uo-aCjRQN1tpOtFTYepp13DLgT1uLfmE3npOoXCsereA1c-sc8K-F6oECYpg0v2BVB70JUY07g2THmRSE-QChsrHdhppqR4iYJ0b0iHnA3YEHoTk')">
-        <div class="overlay"></div>
-        <div class="farm-info-top">
-          <h3>Ferme Nord - Les Hauts</h3>
-          <p><span class="material-symbols-outlined">location_on</span> Saint-Quentin, Picardie</p>
-        </div>
-        <div class="status-chip success">Actif</div>
-      </div>
-      <div class="farm-body">
-        <div class="stats-row">
-          <div class="mini-stat">
-            <span class="label">Superficie</span>
-            <span class="value">245 ha</span>
+    @if (isLoading()) {
+      <div class="loading-state">Chargement des exploitations...</div>
+    } @else {
+      @for (farm of farms(); track farm.id) {
+        <div class="farm-card">
+          <div class="farm-image" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBJWlOB89b2NMw2YQCMZCMJBhoCJFzFrjRkRhFmNraYDdsEQJmNrEv9s_CTj_BGVC72nzxUu3Jb_gTF-YyG5vyIqR1pjXNcJB47SMi_WCEqObqwoo0ivXCKCEF8duFc2mVmOQUm2P3F_guMa-jCLD0_qF6Kg4-uo-aCjRQN1tpOtFTYepp13DLgT1uLfmE3npOoXCsereA1c-sc8K-F6oECYpg0v2BVB70JUY07g2THmRSE-QChsrHdhppqR4iYJ0b0iHnA3YEHoTk')">
+            <div class="overlay"></div>
+            <div class="farm-info-top">
+              <h3>{{ farm.name }}</h3>
+              <p><span class="material-symbols-outlined">location_on</span> {{ farm.city }}</p>
+            </div>
+            <div class="status-chip" [class.success]="farm.status === 'active'">{{ farm.status === 'active' ? 'Actif' : 'Maintenance' }}</div>
           </div>
-          <div class="mini-stat">
-            <span class="label">Parcelles</span>
-            <span class="value">12</span>
+          <div class="farm-body">
+            <div class="stats-row">
+              <div class="mini-stat">
+                <span class="label">Superficie</span>
+                <span class="value">{{ farm.surface_total }} ha</span>
+              </div>
+              <div class="mini-stat">
+                <span class="label">Parcelles</span>
+                <span class="value">{{ farm.plot_count }}</span>
+              </div>
+            </div>
+            <div class="manager-box">
+              <div class="avatar">{{ farm.manager_name.substring(0, 2).toUpperCase() }}</div>
+              <div class="info">
+                <span class="label">Responsable</span>
+                <span class="name">{{ farm.manager_name }}</span>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="actions">
+                <button class="icon-btn"><span class="material-symbols-outlined">edit</span></button>
+                <button class="icon-btn"><span class="material-symbols-outlined">grid_view</span></button>
+              </div>
+              <button class="btn-link">Voir détails</button>
+            </div>
           </div>
         </div>
-        <div class="manager-box">
-          <div class="avatar">JD</div>
-          <div class="info">
-            <span class="label">Responsable</span>
-            <span class="name">Jean Dupont</span>
-          </div>
-        </div>
-        <div class="card-footer">
-          <div class="actions">
-            <button class="icon-btn"><span class="material-symbols-outlined">edit</span></button>
-            <button class="icon-btn"><span class="material-symbols-outlined">grid_view</span></button>
-          </div>
-          <button class="btn-link">Voir détails</button>
-        </div>
-      </div>
-    </div>
+      }
+    }
 
-    <!-- More farm cards -->
     <button class="add-farm-placeholder">
       <div class="icon-box"><span class="material-symbols-outlined">add</span></div>
       <h3>Ajouter une exploitation</h3>

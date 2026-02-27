@@ -33,60 +33,69 @@
       <p>Vue d'ensemble des opérations et performances</p>
     </div>
     <div class="filter-bar">
-      <select class="form-select"><option>Site / Exploitation</option></select>
+      <select class="form-select">
+        <option>Site / Exploitation</option>
+        @for (farm of farms(); track farm.id) {
+          <option [value]="farm.id">{{ farm.name }}</option>
+        }
+      </select>
       <select class="form-select"><option>Culture</option></select>
       <select class="form-select"><option>Saison</option></select>
-      <button class="btn-refresh"><span class="material-symbols-outlined">refresh</span></button>
+      <button class="btn-refresh" (click)="loadData()"><span class="material-symbols-outlined">refresh</span></button>
     </div>
   </header>
 
-  <section class="stats-grid">
-    <div class="stat-card">
-      <div class="card-header">
-        <p>Rendement Moyen</p>
-        <span class="material-symbols-outlined">trending_up</span>
+  @if (stats(); as s) {
+    <section class="stats-grid">
+      <div class="stat-card">
+        <div class="card-header">
+          <p>Rendement Moyen</p>
+          <span class="material-symbols-outlined">trending_up</span>
+        </div>
+        <h3>{{ s.avg_yield }} t/ha</h3>
+        <div class="trend positive">{{ s.yield_trend > 0 ? '+' : '' }}{{ s.yield_trend }}%</div>
       </div>
-      <h3>8.4 t/ha</h3>
-      <div class="trend positive">+5.2%</div>
-    </div>
-    <div class="stat-card">
-      <div class="card-header">
-        <p>Coût Production</p>
-        <span class="material-symbols-outlined">payments</span>
+      <div class="stat-card">
+        <div class="card-header">
+          <p>Coût Production</p>
+          <span class="material-symbols-outlined">payments</span>
+        </div>
+        <h3>{{ s.production_cost }} €/ha</h3>
       </div>
-      <h3>845 €/ha</h3>
-    </div>
-    <div class="stat-card">
-      <div class="card-header">
-        <p>Marge Estimée</p>
-        <span class="material-symbols-outlined">savings</span>
+      <div class="stat-card">
+        <div class="card-header">
+          <p>Marge Estimée</p>
+          <span class="material-symbols-outlined">savings</span>
+        </div>
+        <h3>{{ s.margin_est }} €/ha</h3>
+        <div class="trend positive">+1.8%</div>
       </div>
-      <h3>320 €/ha</h3>
-      <div class="trend positive">+1.8%</div>
-    </div>
-    <div class="stat-card">
-      <div class="card-header">
-        <p>Parcelles Actives</p>
-        <span class="material-symbols-outlined">grid_view</span>
+      <div class="stat-card">
+        <div class="card-header">
+          <p>Parcelles Actives</p>
+          <span class="material-symbols-outlined">grid_view</span>
+        </div>
+        <h3>{{ s.active_plots }}</h3>
       </div>
-      <h3>24</h3>
-    </div>
-    <div class="stat-card">
-      <div class="card-header">
-        <p>Volume Récolté</p>
-        <span class="material-symbols-outlined">agriculture</span>
+      <div class="stat-card">
+        <div class="card-header">
+          <p>Volume Récolté</p>
+          <span class="material-symbols-outlined">agriculture</span>
+        </div>
+        <h3>1,240 t</h3>
       </div>
-      <h3>1,240 t</h3>
-    </div>
-    <div class="stat-card alert">
-      <div class="card-header">
-        <p>Intrants Critiques</p>
-        <span class="material-symbols-outlined">warning</span>
+      <div class="stat-card" [class.alert]="s.critical_stocks > 0">
+        <div class="card-header">
+          <p>Intrants Critiques</p>
+          <span class="material-symbols-outlined">warning</span>
+        </div>
+        <h3>{{ s.critical_stocks }}</h3>
+        <div class="trend negative">Stocks bas</div>
       </div>
-      <h3>3</h3>
-      <div class="trend negative">Stocks bas</div>
-    </div>
-  </section>
+    </section>
+  } @else if (isLoading()) {
+    <div class="loading-state">Chargement des données...</div>
+  }
 
   <div class="main-grid">
     <div class="left-col">

@@ -49,22 +49,34 @@
           </tr>
         </thead>
         <tbody>
-          <tr>
-            <td>
-              <div class="user-cell">
-                <div class="avatar">JD</div>
-                <div class="info">
-                  <strong>Jean Dupont</strong>
-                  <span>jean.dupont@entreprise.com</span>
-                </div>
-              </div>
-            </td>
-            <td>Manager d'exploitation</td>
-            <td>Ferme du Nord</td>
-            <td>Aujourd'hui, 10:45</td>
-            <td><span class="status-badge success">Actif</span></td>
-            <td><button class="icon-btn"><span class="material-symbols-outlined">settings</span></button></td>
-          </tr>
+          @if (isLoading()) {
+            <tr><td colspan="6" class="text-center">Chargement des utilisateurs...</td></tr>
+          } @else {
+            @for (user of users(); track user.id) {
+              <tr>
+                <td>
+                  <div class="user-cell">
+                    <div class="avatar">{{ user.name.substring(0, 2).toUpperCase() }}</div>
+                    <div class="info">
+                      <strong>{{ user.name }}</strong>
+                      <span>{{ user.email }}</span>
+                    </div>
+                  </div>
+                </td>
+                <td>{{ user.role }}</td>
+                <td>Exploitation A</td> <!-- Farm name might need a join or be in the user model -->
+                <td>{{ user.last_login }}</td>
+                <td>
+                  <span class="status-badge" [class.success]="user.status === 'active'" [class.error]="user.status === 'suspended'">
+                    {{ user.status === 'active' ? 'Actif' : 'Suspendu' }}
+                  </span>
+                </td>
+                <td><button class="icon-btn"><span class="material-symbols-outlined">settings</span></button></td>
+              </tr>
+            } @empty {
+              <tr><td colspan="6" class="text-center">Aucun utilisateur trouvé.</td></tr>
+            }
+          }
         </tbody>
       </table>
     </div>

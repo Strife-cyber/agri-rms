@@ -48,14 +48,20 @@
   </div>
 
   <div class="forecast-grid">
-    <div class="forecast-card">
-      <h3>Rendement Prévu (Blé)</h3>
-      <div class="forecast-value">
-        <span class="number">8.7</span>
-        <span class="unit">t/ha</span>
+    @if (isLoading()) {
+      <div class="loading-state">Calcul des prévisions IA...</div>
+    } @else if (forecast(); as f) {
+      <div class="forecast-card">
+        <h3>Rendement Prévu (Blé) - Parcelle Nord-B4</h3>
+        <div class="forecast-value">
+          <span class="number">{{ f.predicted_yield }}</span>
+          <span class="unit">t/ha</span>
+        </div>
+        <div class="confidence">Indice de confiance : <strong>{{ f.confidence_score * 100 }}%</strong></div>
+        <div class="factors">
+          <small>Facteurs clés : {{ f.factors.join(', ') }}</small>
+        </div>
       </div>
-      <div class="confidence">Indice de confiance : <strong>94%</strong></div>
-    </div>
-    <!-- More forecast cards -->
+    }
   </div>
 </main>

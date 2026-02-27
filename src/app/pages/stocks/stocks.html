@@ -85,15 +85,28 @@
           </tr>
         </thead>
         <tbody>
-          <tr>
-            <td><strong>Ammonitrate 33.5%</strong><br><small>Lot #458-A</small></td>
-            <td>Engrais</td>
-            <td>Hangar Nord</td>
-            <td class="text-right"><strong>850 kg</strong></td>
-            <td class="text-right">1,000 kg</td>
-            <td><span class="status-badge error">Critique</span></td>
-            <td><button class="icon-btn"><span class="material-symbols-outlined">more_vert</span></button></td>
-          </tr>
+          @if (isLoading()) {
+            <tr><td colspan="7" class="text-center">Chargement des stocks...</td></tr>
+          } @else {
+            @for (stock of stocks(); track stock.id) {
+              <tr>
+                <td><strong>{{ stock.name }}</strong></td>
+                <td>{{ stock.type }}</td>
+                <td>{{ stock.warehouse }}</td>
+                <td class="text-right"><strong>{{ stock.quantity }} {{ stock.unit }}</strong></td>
+                <td class="text-right">{{ stock.threshold }} {{ stock.unit }}</td>
+                <td>
+                  <span class="status-badge" [class.error]="stock.quantity <= stock.threshold"
+                        [class.success]="stock.quantity > stock.threshold">
+                    {{ stock.quantity <= stock.threshold ? 'Critique' : 'Ok' }}
+                  </span>
+                </td>
+                <td><button class="icon-btn"><span class="material-symbols-outlined">more_vert</span></button></td>
+              </tr>
+            } @empty {
+              <tr><td colspan="7" class="text-center">Aucun intrant trouvé.</td></tr>
+            }
+          }
         </tbody>
       </table>
     </div>
