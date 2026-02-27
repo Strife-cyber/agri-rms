@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Analyses et Reporting AgriRMS</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#4CAF50",
+                        "primary-dark": "#388E3C",
+                        "background-light": "#f5f7f8",
+                        "background-dark": "#101822",
+                        "agri-green": "#E8F5E9",
+                        "agri-soft-red": "#FFEBEE",
+                        "agri-red": "#EF5350",
+                        "accent-green": "#66BB6A"
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+</head>
+<body class="font-display bg-background-light dark:bg-background-dark min-h-screen flex flex-col antialiased selection:bg-primary/20 selection:text-primary">
+<nav class="bg-white dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700 h-16 px-6 flex items-center justify-between sticky top-0 z-20 shadow-sm">
+<div class="flex items-center gap-3">
+<div class="h-9 w-9 bg-primary rounded-lg flex items-center justify-center shadow-md shadow-primary/20">
+<span class="material-symbols-outlined text-white text-[20px]">agriculture</span>
+</div>
+<h1 class="text-slate-900 dark:text-white text-xl font-bold tracking-tight">AgriRMS</h1>
+</div>
+<div class="flex items-center gap-6">
+<div class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-500">
+<a class="hover:text-slate-800 dark:hover:text-slate-200 transition-colors" href="#">Tableau de bord</a>
+<a class="hover:text-slate-800 dark:hover:text-slate-200 transition-colors" href="#">Exploitations</a>
+<a class="hover:text-slate-800 dark:hover:text-slate-200 transition-colors" href="#">Parcelles</a>
+<a class="hover:text-slate-800 dark:hover:text-slate-200 transition-colors" href="#">Activités</a>
+<a class="hover:text-slate-800 dark:hover:text-slate-200 transition-colors" href="#">Stocks</a>
+<a class="text-primary font-bold border-b-2 border-primary py-5" href="#">Analyses</a>
+</div>
+<div class="flex items-center gap-3 pl-6 border-l border-slate-200 dark:border-slate-700">
+<button class="relative p-2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 transition-colors rounded-full hover:bg-slate-100 dark:hover:bg-slate-700">
+<span class="material-symbols-outlined text-[24px]">notifications</span>
+<span class="absolute top-2 right-2 h-2 w-2 bg-red-500 rounded-full border border-white dark:border-slate-800"></span>
+</button>
+<div class="h-8 w-8 rounded-full bg-slate-200 overflow-hidden border border-slate-300">
+<img alt="User" class="h-full w-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDuy6R5yRxOYx23pL5VuuZkg9INWM3Bou2qTaxQyJ-Teu3H89nI8SS-uIhYK23Cy5vsJC8rXVP4z-U1lWOdq056DashTs0h6KfDGTMoEcyFhK9DTwJYzm_zyVjFq2Srj3DZ-rjVuUmahEWlDcqvmwVaZTiN7hcyXR31OPIZx_RfN6HrcSV2NO6ZrTaUNjFJHWYLI1Ehm6_aNrFs5XGt5NPYe2dHC46wVjTjwCSgb1ql1WUyzeAnpz1kKgZH4Rt1UOOxOhb_KgEcs2k"/>
+</div>
+</div>
+</div>
+</nav>
+<main class="flex-1 p-6 md:p-8 max-w-7xl mx-auto w-full space-y-6">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div>
+<h2 class="text-2xl font-bold text-slate-900 dark:text-white">Analyses et Reporting</h2>
+<p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Explorez les performances détaillées et générez vos rapports</p>
+</div>
+<div class="flex flex-col sm:flex-row gap-3 items-start sm:items-center">
+<div class="flex items-center gap-3 bg-white dark:bg-slate-800 p-1.5 rounded-xl shadow-sm border border-slate-200 dark:border-slate-700">
+<div class="relative min-w-[180px]">
+<span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+<span class="material-symbols-outlined text-[18px]">domain</span>
+</span>
+<select class="form-select block w-full pl-10 py-2 text-sm border-0 bg-transparent rounded-lg focus:ring-0 text-slate-700 font-medium cursor-pointer hover:bg-slate-50">
+<option>Toutes les exploitations</option>
+<option>Ferme Nord</option>
+<option>Domaine Sud</option>
+<option>Vignoble Est</option>
+</select>
+</div>
+<div class="h-6 w-px bg-slate-200 dark:bg-slate-700"></div>
+<div class="relative min-w-[150px]">
+<span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+<span class="material-symbols-outlined text-[18px]">calendar_today</span>
+</span>
+<select class="form-select block w-full pl-10 py-2 text-sm border-0 bg-transparent rounded-lg focus:ring-0 text-slate-700 font-medium cursor-pointer hover:bg-slate-50">
+<option>Année 2024</option>
+<option>Saison 2023-2024</option>
+<option>Trimestre en cours</option>
+<option>Mois dernier</option>
+</select>
+</div>
+</div>
+<button class="bg-primary hover:bg-primary-dark text-white px-4 py-2.5 rounded-lg transition-colors flex items-center gap-2 shadow-sm font-medium text-sm">
+<span class="material-symbols-outlined text-[20px]">download</span>
+                Exporter le rapport
+            </button>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+<div class="bg-white dark:bg-slate-800 rounded-xl p-5 border border-slate-100 dark:border-slate-700 shadow-sm flex items-center justify-between">
+<div>
+<p class="text-xs font-semibold text-slate-500 uppercase tracking-wide">Rendement Global</p>
+<h3 class="text-2xl font-bold text-slate-900 dark:text-white mt-1">1,450 t</h3>
+<span class="text-xs text-emerald-600 font-medium flex items-center mt-1">
+<span class="material-symbols-outlined text-[14px] mr-0.5">arrow_upward</span> +4.5% vs N-1
+                </span>
+</div>
+<div class="h-12 w-12 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center">
+<span class="material-symbols-outlined">agriculture</span>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-800 rounded-xl p-5 border border-slate-100 dark:border-slate-700 shadow-sm flex items-center justify-between">
+<div>
+<p class="text-xs font-semibold text-slate-500 uppercase tracking-wide">Marge Brute</p>
+<h3 class="text-2xl font-bold text-slate-900 dark:text-white mt-1">425 €/ha</h3>
+<span class="text-xs text-emerald-600 font-medium flex items-center mt-1">
+<span class="material-symbols-outlined text-[14px] mr-0.5">arrow_upward</span> +1.2% vs Obj.
+                </span>
+</div>
+<div class="h-12 w-12 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center">
+<span class="material-symbols-outlined">euro</span>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-800 rounded-xl p-5 border border-slate-100 dark:border-slate-700 shadow-sm flex items-center justify-between">
+<div>
+<p class="text-xs font-semibold text-slate-500 uppercase tracking-wide">Coûts Intrants</p>
+<h3 class="text-2xl font-bold text-slate-900 dark:text-white mt-1">85 k€</h3>
+<span class="text-xs text-red-500 font-medium flex items-center mt-1">
+<span class="material-symbols-outlined text-[14px] mr-0.5">arrow_upward</span> +8% Inflation
+                </span>
+</div>
+<div class="h-12 w-12 rounded-full bg-amber-50 text-amber-600 flex items-center justify-center">
+<span class="material-symbols-outlined">shopping_cart</span>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-800 rounded-xl p-5 border border-slate-100 dark:border-slate-700 shadow-sm flex items-center justify-between">
+<div>
+<p class="text-xs font-semibold text-slate-500 uppercase tracking-wide">Surface Cultivée</p>
+<h3 class="text-2xl font-bold text-slate-900 dark:text-white mt-1">320 ha</h3>
+<span class="text-xs text-slate-400 font-medium flex items-center mt-1">
+<span class="material-symbols-outlined text-[14px] mr-0.5">remove</span> Stable
+                </span>
+</div>
+<div class="h-12 w-12 rounded-full bg-purple-50 text-purple-600 flex items-center justify-center">
+<span class="material-symbols-outlined">map</span>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<div class="lg:col-span-2 bg-white dark:bg-slate-800 rounded-xl p-6 border border-slate-200 dark:border-slate-700 shadow-sm">
+<div class="flex justify-between items-center mb-6">
+<div>
+<h3 class="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">bar_chart</span>
+                        Rendement par Culture (t/ha)
+                    </h3>
+<p class="text-xs text-slate-400 mt-1">Comparaison des rendements moyens sur la période sélectionnée</p>
+</div>
+<button class="text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</div>
+<div class="h-72 w-full flex items-end justify-between gap-6 px-4 pb-4 border-b border-slate-100 dark:border-slate-700 relative mt-4">
+<div class="absolute inset-0 flex flex-col justify-between pointer-events-none pb-4">
+<div class="border-t border-dashed border-slate-200 dark:border-slate-700 w-full h-0"></div>
+<div class="border-t border-dashed border-slate-200 dark:border-slate-700 w-full h-0"></div>
+<div class="border-t border-dashed border-slate-200 dark:border-slate-700 w-full h-0"></div>
+<div class="border-t border-dashed border-slate-200 dark:border-slate-700 w-full h-0"></div>
+<div class="border-t border-slate-200 dark:border-slate-700 w-full h-0"></div>
+</div>
+<div class="flex flex-col items-center gap-2 group w-full z-10">
+<div class="w-full max-w-[50px] bg-slate-100 dark:bg-slate-700 rounded-t-lg h-[80%] relative group-hover:bg-slate-200 transition-colors overflow-hidden">
+<div class="absolute bottom-0 w-full bg-primary rounded-t-lg h-[85%] transition-all duration-500 group-hover:bg-primary-dark"></div>
+<div class="absolute -top-6 w-full text-center text-xs font-bold text-slate-700 dark:text-slate-300 opacity-0 group-hover:opacity-100 transition-opacity">8.5</div>
+</div>
+<span class="text-xs font-medium text-slate-600 dark:text-slate-400">Blé</span>
+</div>
+<div class="flex flex-col items-center gap-2 group w-full z-10">
+<div class="w-full max-w-[50px] bg-slate-100 dark:bg-slate-700 rounded-t-lg h-[95%] relative group-hover:bg-slate-200 transition-colors overflow-hidden">
+<div class="absolute bottom-0 w-full bg-amber-500 rounded-t-lg h-[92%] transition-all duration-500 group-hover:bg-amber-600"></div>
+<div class="absolute -top-6 w-full text-center text-xs font-bold text-slate-700 dark:text-slate-300 opacity-0 group-hover:opacity-100 transition-opacity">9.2</div>
+</div>
+<span class="text-xs font-medium text-slate-600 dark:text-slate-400">Maïs</span>
+</div>
+<div class="flex flex-col items-center gap-2 group w-full z-10">
+<div class="w-full max-w-[50px] bg-slate-100 dark:bg-slate-700 rounded-t-lg h-[40%] relative group-hover:bg-slate-200 transition-colors overflow-hidden">
+<div class="absolute bottom-0 w-full bg-yellow-400 rounded-t-lg h-[75%] transition-all duration-500 group-hover:bg-yellow-500"></div>
+<div class="absolute -top-6 w-full text-center text-xs font-bold text-slate-700 dark:text-slate-300 opacity-0 group-hover:opacity-100 transition-opacity">3.8</div>
+</div>
+<span class="text-xs font-medium text-slate-600 dark:text-slate-400">Colza</span>
+</div>
+<div class="flex flex-col items-center gap-2 group w-full z-10">
+<div class="w-full max-w-[50px] bg-slate-100 dark:bg-slate-700 rounded-t-lg h-[60%] relative group-hover:bg-slate-200 transition-colors overflow-hidden">
+<div class="absolute bottom-0 w-full bg-indigo-500 rounded-t-lg h-[65%] transition-all duration-500 group-hover:bg-indigo-600"></div>
+<div class="absolute -top-6 w-full text-center text-xs font-bold text-slate-700 dark:text-slate-300 opacity-0 group-hover:opacity-100 transition-opacity">6.5</div>
+</div>
+<span class="text-xs font-medium text-slate-600 dark:text-slate-400">Orge</span>
+</div>
+<div class="flex flex-col items-center gap-2 group w-full z-10">
+<div class="w-full max-w-[50px] bg-slate-100 dark:bg-slate-700 rounded-t-lg h-[70%] relative group-hover:bg-slate-200 transition-colors overflow-hidden">
+<div class="absolute bottom-0 w-full bg-emerald-500 rounded-t-lg h-[55%] transition-all duration-500 group-hover:bg-emerald-600"></div>
+<div class="absolute -top-6 w-full text-center text-xs font-bold text-slate-700 dark:text-slate-300 opacity-0 group-hover:opacity-100 transition-opacity">5.5</div>
+</div>
+<span class="text-xs font-medium text-slate-600 dark:text-slate-400">Tournesol</span>
+</div>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-800 rounded-xl p-6 border border-slate-200 dark:border-slate-700 shadow-sm flex flex-col">
+<h3 class="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-primary">pie_chart</span>
+                Marge par Exploitation
+            </h3>
+<p class="text-xs text-slate-400 mb-6">Répartition de la marge brute totale</p>
+<div class="flex-1 flex flex-col items-center justify-center">
+<div class="relative w-48 h-48">
+<svg class="w-full h-full transform -rotate-90" viewBox="0 0 100 100">
+<circle cx="50" cy="50" fill="transparent" r="40" stroke="#f1f5f9" stroke-width="12"></circle>
+<circle class="hover:opacity-80 transition-opacity cursor-pointer" cx="50" cy="50" fill="transparent" r="40" stroke="#4CAF50" stroke-dasharray="251.2" stroke-dashoffset="138" stroke-width="12"></circle>
+<circle class="transform origin-center rotate-[162deg] hover:opacity-80 transition-opacity cursor-pointer" cx="50" cy="50" fill="transparent" r="40" stroke="#2196F3" stroke-dasharray="251.2" stroke-dashoffset="175" stroke-width="12"></circle>
+<circle class="transform origin-center rotate-[270deg] hover:opacity-80 transition-opacity cursor-pointer" cx="50" cy="50" fill="transparent" r="40" stroke="#FFC107" stroke-dasharray="251.2" stroke-dashoffset="188" stroke-width="12"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+<span class="text-2xl font-bold text-slate-800 dark:text-white">100%</span>
+<span class="text-[10px] text-slate-500 uppercase tracking-wide">Marge Totale</span>
+</div>
+</div>
+<div class="w-full mt-6 space-y-3">
+<div class="flex items-center justify-between text-sm">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-primary"></span>
+<span class="text-slate-600 dark:text-slate-300">Ferme Nord</span>
+</div>
+<span class="font-bold text-slate-900 dark:text-white">45%</span>
+</div>
+<div class="flex items-center justify-between text-sm">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-blue-500"></span>
+<span class="text-slate-600 dark:text-slate-300">Domaine Sud</span>
+</div>
+<span class="font-bold text-slate-900 dark:text-white">30%</span>
+</div>
+<div class="flex items-center justify-between text-sm">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-amber-400"></span>
+<span class="text-slate-600 dark:text-slate-300">Vignoble Est</span>
+</div>
+<span class="font-bold text-slate-900 dark:text-white">25%</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-800 rounded-xl p-6 border border-slate-200 dark:border-slate-700 shadow-sm">
+<div class="flex justify-between items-center mb-6">
+<div>
+<h3 class="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">show_chart</span>
+                    Évolution des Coûts de Production (€/ha)
+                </h3>
+<p class="text-xs text-slate-400 mt-1">Comparaison Semences, Engrais, Phytosanitaires</p>
+</div>
+<div class="flex items-center gap-4 text-xs">
+<span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-primary"></span> Semences</span>
+<span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-blue-500"></span> Engrais</span>
+<span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-red-400"></span> Phyto</span>
+</div>
+</div>
+<div class="h-64 w-full relative">
+<div class="absolute inset-0 flex flex-col justify-between text-xs text-slate-400 pl-8 pb-6">
+<div class="border-b border-slate-100 dark:border-slate-700 flex-1 relative"><span class="absolute -left-8 top-0">1000</span></div>
+<div class="border-b border-slate-100 dark:border-slate-700 flex-1 relative"><span class="absolute -left-8 top-0">750</span></div>
+<div class="border-b border-slate-100 dark:border-slate-700 flex-1 relative"><span class="absolute -left-8 top-0">500</span></div>
+<div class="border-b border-slate-100 dark:border-slate-700 flex-1 relative"><span class="absolute -left-8 top-0">250</span></div>
+<div class="relative h-0"><span class="absolute -left-8 top-0">0</span></div>
+</div>
+<svg class="absolute inset-0 h-full w-full pl-8 pb-6 overflow-visible" preserveAspectRatio="none" viewBox="0 0 100 100">
+<path d="M0,80 Q20,82 40,78 T80,80 T100,79" fill="none" stroke="#4CAF50" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path>
+<path d="M0,70 Q25,65 50,40 T100,20" fill="none" stroke="#3B82F6" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path>
+<path d="M0,60 Q20,65 40,50 T70,55 T100,45" fill="none" stroke="#EF5350" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path>
+<g class="opacity-0 hover:opacity-100 transition-opacity cursor-crosshair">
+<line stroke="#94a3b8" stroke-dasharray="2,2" stroke-width="1" x1="50" x2="50" y1="0" y2="100"></line>
+<circle cx="50" cy="40" fill="#3B82F6" r="3" stroke="white" stroke-width="2"></circle>
+<circle cx="50" cy="50" fill="#EF5350" r="3" stroke="white" stroke-width="2"></circle>
+<circle cx="50" cy="79" fill="#4CAF50" r="3" stroke="white" stroke-width="2"></circle>
+<foreignObject height="60" width="80" x="52" y="10">
+<div class="bg-white dark:bg-slate-700 shadow-lg rounded p-2 text-[10px] border border-slate-200 dark:border-slate-600">
+<div class="text-blue-500 font-bold">Engrais: 600€</div>
+<div class="text-red-500 font-bold">Phyto: 500€</div>
+<div class="text-green-600 font-bold">Sem.: 210€</div>
+</div>
+</foreignObject>
+</g>
+</svg>
+<div class="absolute bottom-0 left-0 right-0 pl-8 flex justify-between text-xs text-slate-500 pt-2">
+<span>Jan</span>
+<span>Fév</span>
+<span>Mar</span>
+<span>Avr</span>
+<span>Mai</span>
+<span>Juin</span>
+<span>Juil</span>
+<span>Août</span>
+<span>Sep</span>
+<span>Oct</span>
+<span>Nov</span>
+<span>Déc</span>
+</div>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm overflow-hidden">
+<div class="p-6 border-b border-slate-100 dark:border-slate-700 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+<h3 class="text-lg font-bold text-slate-900 dark:text-white">Détail des Opérations</h3>
+<div class="flex gap-2">
+<button class="px-3 py-1.5 text-xs font-medium text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors">Copier</button>
+<button class="px-3 py-1.5 text-xs font-medium text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors">Excel</button>
+<button class="px-3 py-1.5 text-xs font-medium text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors">Imprimer</button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left text-sm text-slate-600 dark:text-slate-300">
+<thead class="bg-slate-50 dark:bg-slate-900/50 text-xs uppercase text-slate-500 font-semibold">
+<tr>
+<th class="px-6 py-4">Culture</th>
+<th class="px-6 py-4">Exploitation</th>
+<th class="px-6 py-4 text-right">Surface (ha)</th>
+<th class="px-6 py-4 text-right">Rendement (t/ha)</th>
+<th class="px-6 py-4 text-right">Marge Brute (€/ha)</th>
+<th class="px-6 py-4 text-center">Tendance</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100 dark:divide-slate-700">
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-700/30 transition-colors">
+<td class="px-6 py-4 font-medium text-slate-900 dark:text-white">Blé Tendre</td>
+<td class="px-6 py-4">Ferme Nord</td>
+<td class="px-6 py-4 text-right">120</td>
+<td class="px-6 py-4 text-right">8.5</td>
+<td class="px-6 py-4 text-right font-medium text-primary">650</td>
+<td class="px-6 py-4 text-center"><span class="inline-flex items-center text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded text-xs font-medium">+2.4%</span></td>
+</tr>
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-700/30 transition-colors">
+<td class="px-6 py-4 font-medium text-slate-900 dark:text-white">Maïs Grain</td>
+<td class="px-6 py-4">Domaine Sud</td>
+<td class="px-6 py-4 text-right">85</td>
+<td class="px-6 py-4 text-right">9.2</td>
+<td class="px-6 py-4 text-right font-medium text-primary">720</td>
+<td class="px-6 py-4 text-center"><span class="inline-flex items-center text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded text-xs font-medium">+5.1%</span></td>
+</tr>
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-700/30 transition-colors">
+<td class="px-6 py-4 font-medium text-slate-900 dark:text-white">Colza</td>
+<td class="px-6 py-4">Ferme Nord</td>
+<td class="px-6 py-4 text-right">45</td>
+<td class="px-6 py-4 text-right">3.8</td>
+<td class="px-6 py-4 text-right font-medium text-primary">580</td>
+<td class="px-6 py-4 text-center"><span class="inline-flex items-center text-amber-600 bg-amber-50 px-2 py-0.5 rounded text-xs font-medium">-1.2%</span></td>
+</tr>
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-700/30 transition-colors">
+<td class="px-6 py-4 font-medium text-slate-900 dark:text-white">Vigne</td>
+<td class="px-6 py-4">Vignoble Est</td>
+<td class="px-6 py-4 text-right">70</td>
+<td class="px-6 py-4 text-right">5.5</td>
+<td class="px-6 py-4 text-right font-medium text-primary">2,400</td>
+<td class="px-6 py-4 text-center"><span class="inline-flex items-center text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded text-xs font-medium">+8.5%</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="px-6 py-4 border-t border-slate-100 dark:border-slate-700 flex items-center justify-between">
+<p class="text-xs text-slate-500">Affichage de 1 à 4 sur 12 résultats</p>
+<div class="flex gap-2">
+<button class="p-1 rounded hover:bg-slate-100 text-slate-500 disabled:opacity-50" disabled=""><span class="material-symbols-outlined text-[18px]">chevron_left</span></button>
+<button class="p-1 rounded hover:bg-slate-100 text-slate-500"><span class="material-symbols-outlined text-[18px]">chevron_right</span></button>
+</div>
+</div>
+</div>
+</main>
+<footer class="mt-auto py-6 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-center">
+<p class="text-slate-400 dark:text-slate-500 text-xs">
+             © 2024 AgriRMS • Plateforme de gestion agricole sécurisée v2.1
+        </p>
+</footer>
+
+</body></html>

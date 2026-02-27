@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Vérification Sécurisée AgriRMS</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#4CAF50", 
+                        "primary-dark": "#388E3C",
+                        "background-light": "#f5f7f8",
+                        "background-dark": "#101822",
+                        "agri-green": "#E8F5E9",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+</head>
+<body class="font-display bg-agri-green dark:bg-background-dark min-h-screen flex flex-col items-center justify-center p-4 antialiased selection:bg-primary/20 selection:text-primary">
+<div class="w-full max-w-[480px] flex flex-col items-center">
+<div class="mb-8 flex flex-col items-center justify-center">
+<div class="h-16 w-16 bg-primary rounded-xl flex items-center justify-center shadow-lg shadow-primary/30 mb-4">
+<span class="material-symbols-outlined text-white text-[32px]">agriculture</span>
+</div>
+<h1 class="text-slate-900 dark:text-slate-100 text-2xl font-bold tracking-tight">AgriRMS</h1>
+</div>
+<div class="w-full bg-white dark:bg-slate-800 rounded-xl shadow-xl overflow-hidden border border-slate-100 dark:border-slate-700">
+<div class="h-32 w-full bg-cover bg-center relative" data-alt="Modern agricultural field landscape with clear sky" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBJWlOB89b2NMw2YQCMZCMJBhoCJFzFrjRkRhFmNraYDdsEQJmNrEv9s_CTj_BGVC72nzxUu3Jb_gTF-YyG5vyIqR1pjXNcJB47SMi_WCEqObqwoo0ivXCKCEF8duFc2mVmOQUm2P3F_guMa-jCLD0_qF6Kg4-uo-aCjRQN1tpOtFTYepp13DLgT1uLfmE3npOoXCsereA1c-sc8K-F6oECYpg0v2BVB70JUY07g2THmRSE-QChsrHdhppqR4iYJ0b0iHnA3YEHoTk');">
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+<div class="absolute bottom-4 left-6">
+<h2 class="text-white text-lg font-bold leading-tight drop-shadow-md">Récupération</h2>
+<p class="text-slate-200 text-sm font-medium drop-shadow-md">Étape 2 sur 3</p>
+</div>
+</div>
+<div class="p-8 pt-6">
+<div class="mb-6 text-center">
+<h2 class="text-slate-900 dark:text-white text-xl font-bold leading-tight mb-2">
+                    Vérification
+                </h2>
+<p class="text-slate-500 dark:text-slate-400 text-sm">
+                    Saisissez le code de vérification reçu par email pour sécuriser votre accès.
+                </p>
+</div>
+<form class="flex flex-col gap-6">
+<div class="flex justify-between gap-2 px-2">
+<input autofocus="" class="form-input w-12 h-14 text-center text-xl font-bold rounded-lg border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:border-primary focus:ring-primary shadow-sm" maxlength="1" type="text"/>
+<input class="form-input w-12 h-14 text-center text-xl font-bold rounded-lg border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:border-primary focus:ring-primary shadow-sm" maxlength="1" type="text"/>
+<input class="form-input w-12 h-14 text-center text-xl font-bold rounded-lg border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:border-primary focus:ring-primary shadow-sm" maxlength="1" type="text"/>
+<input class="form-input w-12 h-14 text-center text-xl font-bold rounded-lg border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:border-primary focus:ring-primary shadow-sm" maxlength="1" type="text"/>
+<input class="form-input w-12 h-14 text-center text-xl font-bold rounded-lg border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:border-primary focus:ring-primary shadow-sm" maxlength="1" type="text"/>
+<input class="form-input w-12 h-14 text-center text-xl font-bold rounded-lg border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:border-primary focus:ring-primary shadow-sm" maxlength="1" type="text"/>
+</div>
+<div class="text-center">
+<p class="text-sm text-slate-500 dark:text-slate-400 mb-1">Vous n'avez pas reçu le code ?</p>
+<button class="text-slate-400 text-sm font-medium cursor-not-allowed flex items-center justify-center gap-1 mx-auto" disabled="" type="button">
+<span class="material-symbols-outlined text-[16px]">timer</span>
+                        Renvoyer le code (30s)
+                    </button>
+</div>
+<button class="w-full bg-primary hover:bg-green-600 text-white font-bold py-3 px-4 rounded-lg shadow-md shadow-green-500/20 hover:shadow-lg hover:shadow-green-500/30 transition-all duration-200 flex items-center justify-center gap-2" type="button">
+                    Vérifier
+                    <span class="material-symbols-outlined text-[20px]">check_circle</span>
+</button>
+</form>
+</div>
+<div class="bg-slate-50 dark:bg-slate-900/50 border-t border-slate-100 dark:border-slate-700 py-3 px-6 flex items-center justify-center gap-2 text-slate-400 dark:text-slate-500 text-xs">
+<span class="material-symbols-outlined text-[14px]">lock</span>
+<span>Vérification sécurisée SSL</span>
+</div>
+</div>
+<div class="mt-8 text-center space-y-2">
+<p class="text-slate-500 dark:text-slate-400 text-sm font-medium flex items-center justify-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-primary">verified_user</span>
+            Connexion sécurisée – Données protégées
+        </p>
+<p class="text-slate-400 dark:text-slate-500 text-xs">
+            v1.0.4 • © 2024 AgriRMS • Tous droits réservés
+        </p>
+</div>
+</div>
+
+</body></html>

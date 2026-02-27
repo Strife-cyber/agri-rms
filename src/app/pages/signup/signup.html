@@ -1,0 +1,169 @@
+<div class="signup-container">
+  <div class="signup-header">
+    <div class="logo-box">
+      <span class="material-symbols-outlined">agriculture</span>
+    </div>
+    <h1>AgriRMS</h1>
+  </div>
+
+  <div class="signup-card">
+    <div class="card-banner">
+      <div class="banner-overlay"></div>
+      <div class="banner-content">
+        <h2>Créer un compte AgriRMS</h2>
+        <p>Accès sécurisé à la plateforme de gestion agricole</p>
+      </div>
+    </div>
+
+    <div class="card-body">
+      <form class="signup-form">
+        <!-- Informations personnelles -->
+        <section class="form-section">
+          <div class="section-header">
+            <span class="material-symbols-outlined">badge</span>
+            <h3>Informations personnelles</h3>
+          </div>
+          <div class="grid-row">
+            <div class="form-group">
+              <label for="lastname">Nom</label>
+              <input type="text" id="lastname" placeholder="Dupont" class="form-control">
+            </div>
+            <div class="form-group">
+              <label for="firstname">Prénom</label>
+              <input type="text" id="firstname" placeholder="Jean" class="form-control">
+            </div>
+          </div>
+          <div class="grid-row">
+            <div class="form-group">
+              <label for="email">Email professionnel</label>
+              <div class="input-with-icon">
+                <span class="material-symbols-outlined icon">mail</span>
+                <input type="email" id="email" placeholder="jean.dupont@entreprise.com" class="form-control">
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="phone">Numéro de téléphone</label>
+              <div class="input-with-icon">
+                <span class="material-symbols-outlined icon">phone</span>
+                <input type="tel" id="phone" placeholder="06 12 34 56 78" class="form-control">
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Informations professionnelles -->
+        <section class="form-section">
+          <div class="section-header">
+            <span class="material-symbols-outlined">work</span>
+            <h3>Informations professionnelles</h3>
+          </div>
+          <div class="grid-row">
+            <div class="form-group">
+              <label for="role">Rôle utilisateur</label>
+              <select id="role" class="form-control">
+                <option value="" disabled selected>Sélectionnez un rôle</option>
+                <option value="super-admin">Super-Administrateur</option>
+                <option value="direction">Direction</option>
+                <option value="manager">Manager d'exploitation</option>
+                <option value="technician">Technicien</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="job">Fonction</label>
+              <select id="job" class="form-control">
+                <option value="" disabled selected>Sélectionnez une fonction</option>
+                <option value="agronomist">Agronome</option>
+                <option value="logistics">Responsable Logistique</option>
+                <option value="sales">Responsable Commercial</option>
+                <option value="operator">Opérateur</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid-row">
+            <div class="form-group">
+              <label for="farm">Exploitation associée</label>
+              <select id="farm" class="form-control">
+                <option value="" disabled selected>Sélectionnez une exploitation</option>
+                <option value="north">Ferme du Nord</option>
+                <option value="south">Vignoble Sud</option>
+                <option value="east">Cultures de l'Est</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="subsidiary">Filiale</label>
+              <select id="subsidiary" class="form-control">
+                <option value="" disabled selected>Sélectionnez une filiale</option>
+                <option value="france">AgriRMS France</option>
+                <option value="spain">AgriRMS Espagne</option>
+                <option value="italy">AgriRMS Italie</option>
+              </select>
+            </div>
+          </div>
+        </section>
+
+        <!-- Sécurité -->
+        <section class="form-section">
+          <div class="section-header">
+            <span class="material-symbols-outlined">security</span>
+            <h3>Sécurité</h3>
+          </div>
+          <div class="grid-row items-start">
+            <div class="security-inputs">
+              <div class="form-group">
+                <label for="password">Mot de passe</label>
+                <div class="input-with-icon-right">
+                  <span class="material-symbols-outlined icon-left">lock</span>
+                  <input type="password" id="password" placeholder="••••••••" class="form-control">
+                  <button type="button" class="icon-toggle">
+                    <span class="material-symbols-outlined">visibility</span>
+                  </button>
+                </div>
+                <div class="password-strength">
+                  <div class="strength-bar"><div class="strength-fill medium"></div></div>
+                  <p class="strength-text text-warning">Sécurité moyenne</p>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="confirm_password">Confirmation</label>
+                <div class="input-with-icon">
+                  <span class="material-symbols-outlined icon">lock_reset</span>
+                  <input type="password" id="confirm_password" placeholder="••••••••" class="form-control">
+                </div>
+              </div>
+            </div>
+            <div class="password-rules">
+              <h4>Règles de mot de passe</h4>
+              <ul>
+                <li><span class="material-symbols-outlined checked">check_circle</span> Minimum 8 caractères</li>
+                <li><span class="material-symbols-outlined">circle</span> Au moins une majuscule</li>
+                <li><span class="material-symbols-outlined">circle</span> Au moins un chiffre</li>
+                <li><span class="material-symbols-outlined">circle</span> Au moins un caractère spécial</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">
+            Créer le compte
+            <span class="material-symbols-outlined">person_add</span>
+          </button>
+          <a routerLink="/" class="btn-link">Annuler</a>
+        </div>
+      </form>
+    </div>
+
+    <div class="card-footer">
+      <span class="material-symbols-outlined">lock</span>
+      <span>Connexion sécurisée SSL – Données chiffrées de bout en bout</span>
+    </div>
+  </div>
+
+  <div class="signup-footer">
+    <p class="status">
+      <span class="material-symbols-outlined">verified_user</span>
+      Connexion sécurisée – Données protégées
+    </p>
+    <p class="copyright">v1.0.4 • © 2024 AgriRMS • Tous droits réservés</p>
+  </div>
+</div>

@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Reporting &amp; Rapports AgriRMS</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#4293f5",
+                        "primary-dark": "#1d4ed8",
+                        "background-light": "#f5f7f8",
+                        "background-dark": "#101822",
+                        "agri-blue": "#E3F2FD",
+                        "agri-soft-red": "#FFEBEE",
+                        "agri-red": "#EF5350",
+                        "accent-blue": "#42A5F5",
+                        "agri-orange": "#FF9800",
+                        "agri-green": "#4CAF50"
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+</head>
+<body class="font-display bg-background-light dark:bg-background-dark min-h-screen flex flex-col antialiased selection:bg-primary/20 selection:text-primary overflow-hidden">
+<div class="flex flex-col h-full overflow-hidden">
+<nav class="bg-white dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700 h-16 px-6 flex items-center justify-between sticky top-0 z-20 shadow-sm flex-shrink-0">
+<div class="flex items-center gap-3">
+<div class="h-9 w-9 bg-primary rounded-lg flex items-center justify-center shadow-md shadow-primary/20">
+<span class="material-symbols-outlined text-white text-[20px]">agriculture</span>
+</div>
+<h1 class="text-slate-900 dark:text-white text-xl font-bold tracking-tight">AgriRMS</h1>
+</div>
+<div class="flex items-center gap-6">
+<div class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-500">
+<a class="hover:text-slate-800 dark:hover:text-slate-200 transition-colors" href="#">Tableau de bord</a>
+<a class="hover:text-slate-800 dark:hover:text-slate-200 transition-colors" href="#">Exploitations</a>
+<a class="hover:text-slate-800 dark:hover:text-slate-200 transition-colors" href="#">Parcelles</a>
+<a class="hover:text-slate-800 dark:hover:text-slate-200 transition-colors" href="#">Activités</a>
+<a class="hover:text-slate-800 dark:hover:text-slate-200 transition-colors" href="#">Stocks</a>
+<a class="text-primary font-bold" href="#">Analyses</a>
+</div>
+<div class="flex items-center gap-3 pl-6 border-l border-slate-200 dark:border-slate-700">
+<button class="relative p-2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 transition-colors rounded-full hover:bg-slate-100 dark:hover:bg-slate-700">
+<span class="material-symbols-outlined text-[24px]">notifications</span>
+<span class="absolute top-2 right-2 h-2 w-2 bg-red-500 rounded-full border border-white dark:border-slate-800"></span>
+</button>
+<div class="h-8 w-8 rounded-full bg-slate-200 overflow-hidden border border-slate-300">
+<img alt="User" class="h-full w-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDuy6R5yRxOYx23pL5VuuZkg9INWM3Bou2qTaxQyJ-Teu3H89nI8SS-uIhYK23Cy5vsJC8rXVP4z-U1lWOdq056DashTs0h6KfDGTMoEcyFhK9DTwJYzm_zyVjFq2Srj3DZ-rjVuUmahEWlDcqvmwVaZTiN7hcyXR31OPIZx_RfN6HrcSV2NO6ZrTaUNjFJHWYLI1Ehm6_aNrFs5XGt5NPYe2dHC46wVjTjwCSgb1ql1WUyzeAnpz1kKgZH4Rt1UOOxOhb_KgEcs2k"/>
+</div>
+</div>
+</div>
+</nav>
+<div class="flex flex-1 overflow-hidden relative">
+<main class="flex-1 p-6 md:p-8 w-full space-y-6 overflow-y-auto scrollbar-thin scrollbar-thumb-slate-200 dark:scrollbar-thumb-slate-600">
+<div class="max-w-7xl mx-auto space-y-6">
+<div class="flex flex-col xl:flex-row xl:items-center justify-between gap-4">
+<div>
+<h2 class="text-2xl font-bold text-slate-900 dark:text-white">Reporting &amp; Rapports</h2>
+<p class="text-sm text-slate-500 dark:text-slate-400">Générez et analysez les performances de vos exploitations.</p>
+</div>
+<div class="flex flex-wrap items-center gap-3">
+<button class="bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 px-4 py-2 rounded-lg transition-colors flex items-center justify-center gap-2 text-sm font-semibold shadow-sm">
+<span class="material-symbols-outlined text-[20px]">download</span>
+                            Exporter
+                        </button>
+<button class="bg-primary hover:bg-primary-dark text-white px-4 py-2 rounded-lg transition-colors flex items-center justify-center gap-2 text-sm font-semibold shadow-sm shadow-blue-500/20">
+<span class="material-symbols-outlined text-[20px]">play_arrow</span>
+                            Générer le rapport
+                        </button>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-800 p-6 rounded-xl shadow-sm border border-slate-200 dark:border-slate-700">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-6">
+<div class="lg:col-span-1 space-y-1.5">
+<label class="block text-xs font-semibold text-slate-500 uppercase tracking-wide">Type de rapport</label>
+<select class="form-select block w-full text-sm border-slate-200 bg-slate-50 rounded-lg focus:ring-primary focus:border-primary">
+<option>Performance Récolte</option>
+<option>Coûts de Production</option>
+<option>Incidents &amp; Qualité</option>
+<option>Bilan Saison</option>
+</select>
+</div>
+<div class="lg:col-span-3 grid grid-cols-2 md:grid-cols-4 gap-4">
+<div class="space-y-1.5">
+<label class="block text-xs font-semibold text-slate-500 uppercase tracking-wide">Filiale</label>
+<select class="form-select block w-full text-sm border-slate-200 bg-slate-50 rounded-lg focus:ring-primary focus:border-primary">
+<option>Toutes</option>
+<option>AgriNord</option>
+<option>AgriSud</option>
+</select>
+</div>
+<div class="space-y-1.5">
+<label class="block text-xs font-semibold text-slate-500 uppercase tracking-wide">Site</label>
+<select class="form-select block w-full text-sm border-slate-200 bg-slate-50 rounded-lg focus:ring-primary focus:border-primary">
+<option>Tous</option>
+<option>Ferme du Nord</option>
+<option>Exploitation Sud</option>
+</select>
+</div>
+<div class="space-y-1.5">
+<label class="block text-xs font-semibold text-slate-500 uppercase tracking-wide">Culture</label>
+<select class="form-select block w-full text-sm border-slate-200 bg-slate-50 rounded-lg focus:ring-primary focus:border-primary">
+<option>Toutes</option>
+<option>Blé Tendre</option>
+<option>Maïs</option>
+<option>Colza</option>
+</select>
+</div>
+<div class="space-y-1.5">
+<label class="block text-xs font-semibold text-slate-500 uppercase tracking-wide">Saison</label>
+<select class="form-select block w-full text-sm border-slate-200 bg-slate-50 rounded-lg focus:ring-primary focus:border-primary">
+<option>2024</option>
+<option>2023</option>
+</select>
+</div>
+</div>
+<div class="lg:col-span-2 space-y-1.5">
+<label class="block text-xs font-semibold text-slate-500 uppercase tracking-wide">Période</label>
+<div class="relative">
+<span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+<span class="material-symbols-outlined text-[18px]">calendar_today</span>
+</span>
+<input class="form-input block w-full pl-10 text-sm border-slate-200 bg-slate-50 rounded-lg focus:ring-primary focus:border-primary" type="text" value="01 Jan 2024 - 30 Oct 2024"/>
+</div>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+<div class="bg-white dark:bg-slate-800 p-4 rounded-xl shadow-sm border border-slate-200 dark:border-slate-700">
+<div class="flex items-center justify-between mb-2">
+<p class="text-xs font-medium text-slate-500 uppercase tracking-wide">Volume Total Récolté</p>
+<span class="material-symbols-outlined text-primary text-[20px] bg-blue-50 p-1 rounded-md">inventory_2</span>
+</div>
+<h3 class="text-2xl font-bold text-slate-900 dark:text-white">12,450 T</h3>
+<p class="text-xs text-green-600 flex items-center mt-1 font-medium">
+<span class="material-symbols-outlined text-[14px] mr-1">arrow_upward</span> +5.2% vs N-1
+                        </p>
+</div>
+<div class="bg-white dark:bg-slate-800 p-4 rounded-xl shadow-sm border border-slate-200 dark:border-slate-700">
+<div class="flex items-center justify-between mb-2">
+<p class="text-xs font-medium text-slate-500 uppercase tracking-wide">Rendement Moyen</p>
+<span class="material-symbols-outlined text-agri-green text-[20px] bg-green-50 p-1 rounded-md">eco</span>
+</div>
+<h3 class="text-2xl font-bold text-slate-900 dark:text-white">8.4 t/ha</h3>
+<p class="text-xs text-green-600 flex items-center mt-1 font-medium">
+<span class="material-symbols-outlined text-[14px] mr-1">arrow_upward</span> +1.8% vs Obj.
+                        </p>
+</div>
+<div class="bg-white dark:bg-slate-800 p-4 rounded-xl shadow-sm border border-slate-200 dark:border-slate-700">
+<div class="flex items-center justify-between mb-2">
+<p class="text-xs font-medium text-slate-500 uppercase tracking-wide">Coût Estimé</p>
+<span class="material-symbols-outlined text-purple-600 text-[20px] bg-purple-50 p-1 rounded-md">euro</span>
+</div>
+<h3 class="text-2xl font-bold text-slate-900 dark:text-white">45.2 k€</h3>
+<p class="text-xs text-slate-500 mt-1">Coût opérationnel direct</p>
+</div>
+<div class="bg-white dark:bg-slate-800 p-4 rounded-xl shadow-sm border border-slate-200 dark:border-slate-700">
+<div class="flex items-center justify-between mb-2">
+<p class="text-xs font-medium text-slate-500 uppercase tracking-wide">Anomalies</p>
+<span class="material-symbols-outlined text-agri-red text-[20px] bg-red-50 p-1 rounded-md">error</span>
+</div>
+<h3 class="text-2xl font-bold text-agri-red">3</h3>
+<p class="text-xs text-slate-500 mt-1">Parcelles à surveiller</p>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+<div class="bg-white dark:bg-slate-800 p-6 rounded-xl shadow-sm border border-slate-200 dark:border-slate-700">
+<div class="flex items-center justify-between mb-6">
+<h3 class="text-lg font-bold text-slate-900 dark:text-white">Évolution du Rendement</h3>
+<button class="text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</div>
+<div class="h-64 flex items-end justify-between gap-2 px-2 border-b border-l border-slate-200 dark:border-slate-700 relative">
+<div class="absolute left-0 top-0 bottom-0 -ml-8 flex flex-col justify-between text-xs text-slate-400 py-2">
+<span>10</span>
+<span>5</span>
+<span>0</span>
+</div>
+<svg class="absolute inset-0 h-full w-full overflow-visible" preserveAspectRatio="none" viewBox="0 0 100 100">
+<line stroke="#e2e8f0" stroke-dasharray="4 4" stroke-width="0.5" x1="0" x2="100" y1="25" y2="25"></line>
+<line stroke="#e2e8f0" stroke-dasharray="4 4" stroke-width="0.5" x1="0" x2="100" y1="50" y2="50"></line>
+<line stroke="#e2e8f0" stroke-dasharray="4 4" stroke-width="0.5" x1="0" x2="100" y1="75" y2="75"></line>
+<path d="M0,80 Q10,70 20,65 T40,55 T60,40 T80,35 T100,20" fill="none" stroke="#42A5F5" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path>
+<path d="M0,80 Q10,70 20,65 T40,55 T60,40 T80,35 T100,20 V100 H0 Z" fill="#E3F2FD" opacity="0.4"></path>
+<circle cx="0" cy="80" fill="#1d4ed8" r="1.5"></circle>
+<circle cx="20" cy="65" fill="#1d4ed8" r="1.5"></circle>
+<circle cx="40" cy="55" fill="#1d4ed8" r="1.5"></circle>
+<circle cx="60" cy="40" fill="#1d4ed8" r="1.5"></circle>
+<circle cx="80" cy="35" fill="#1d4ed8" r="1.5"></circle>
+<circle cx="100" cy="20" fill="#1d4ed8" r="1.5"></circle>
+</svg>
+</div>
+<div class="flex justify-between text-xs text-slate-400 mt-2 px-2">
+<span>Avr</span>
+<span>Mai</span>
+<span>Juin</span>
+<span>Juil</span>
+<span>Août</span>
+<span>Sep</span>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-800 p-6 rounded-xl shadow-sm border border-slate-200 dark:border-slate-700">
+<div class="flex items-center justify-between mb-6">
+<h3 class="text-lg font-bold text-slate-900 dark:text-white">Comparaison Inter-Saisons</h3>
+<button class="text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</div>
+<div class="h-64 flex items-end justify-around gap-4 px-4 border-b border-slate-200 dark:border-slate-700 pb-2">
+<div class="flex flex-col items-center gap-2 group w-full">
+<div class="w-full flex justify-center gap-1 h-48 items-end">
+<div class="w-4 bg-slate-300 rounded-t-sm h-[60%] relative group-hover:opacity-80 transition-opacity" title="2023"></div>
+<div class="w-4 bg-primary rounded-t-sm h-[75%] relative group-hover:opacity-80 transition-opacity" title="2024"></div>
+</div>
+<span class="text-xs font-medium text-slate-600">Blé</span>
+</div>
+<div class="flex flex-col items-center gap-2 group w-full">
+<div class="w-full flex justify-center gap-1 h-48 items-end">
+<div class="w-4 bg-slate-300 rounded-t-sm h-[45%] relative group-hover:opacity-80 transition-opacity" title="2023"></div>
+<div class="w-4 bg-primary rounded-t-sm h-[55%] relative group-hover:opacity-80 transition-opacity" title="2024"></div>
+</div>
+<span class="text-xs font-medium text-slate-600">Maïs</span>
+</div>
+<div class="flex flex-col items-center gap-2 group w-full">
+<div class="w-full flex justify-center gap-1 h-48 items-end">
+<div class="w-4 bg-slate-300 rounded-t-sm h-[30%] relative group-hover:opacity-80 transition-opacity" title="2023"></div>
+<div class="w-4 bg-primary rounded-t-sm h-[35%] relative group-hover:opacity-80 transition-opacity" title="2024"></div>
+</div>
+<span class="text-xs font-medium text-slate-600">Colza</span>
+</div>
+<div class="flex flex-col items-center gap-2 group w-full">
+<div class="w-full flex justify-center gap-1 h-48 items-end">
+<div class="w-4 bg-slate-300 rounded-t-sm h-[50%] relative group-hover:opacity-80 transition-opacity" title="2023"></div>
+<div class="w-4 bg-primary rounded-t-sm h-[45%] relative group-hover:opacity-80 transition-opacity" title="2024"></div>
+</div>
+<span class="text-xs font-medium text-slate-600">Orge</span>
+</div>
+</div>
+<div class="flex justify-center gap-6 mt-4">
+<div class="flex items-center gap-2 text-xs text-slate-500">
+<span class="w-3 h-3 bg-slate-300 rounded-sm"></span> 2023
+                            </div>
+<div class="flex items-center gap-2 text-xs text-slate-500">
+<span class="w-3 h-3 bg-primary rounded-sm"></span> 2024
+                            </div>
+</div>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm overflow-hidden">
+<div class="px-6 py-4 border-b border-slate-200 dark:border-slate-700 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+<h3 class="text-lg font-bold text-slate-900 dark:text-white">Détails des Rapports</h3>
+<div class="relative w-full sm:w-64">
+<span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+<span class="material-symbols-outlined text-[18px]">search</span>
+</span>
+<input class="form-input block w-full pl-10 pr-3 py-1.5 text-sm border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 rounded-lg focus:ring-1 focus:ring-primary focus:border-primary placeholder-slate-400" placeholder="Filtrer les résultats..." type="text"/>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-agri-blue/30 border-b border-agri-blue dark:border-slate-700">
+<th class="py-3 px-6 text-xs font-semibold text-slate-500 uppercase tracking-wider">Date</th>
+<th class="py-3 px-6 text-xs font-semibold text-slate-500 uppercase tracking-wider">Site</th>
+<th class="py-3 px-6 text-xs font-semibold text-slate-500 uppercase tracking-wider">Culture</th>
+<th class="py-3 px-6 text-xs font-semibold text-slate-500 uppercase tracking-wider">Indicateur</th>
+<th class="py-3 px-6 text-xs font-semibold text-slate-500 uppercase tracking-wider text-right">Valeur</th>
+<th class="py-3 px-6 text-xs font-semibold text-slate-500 uppercase tracking-wider text-right">Tendance</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100 dark:divide-slate-700">
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-700/50 transition-colors">
+<td class="py-4 px-6 text-sm text-slate-600 dark:text-slate-300">05 Oct 2024</td>
+<td class="py-4 px-6 text-sm font-medium text-slate-900 dark:text-white">Ferme du Nord</td>
+<td class="py-4 px-6">
+<div class="flex items-center gap-2">
+<span class="h-2 w-2 rounded-full bg-amber-400"></span>
+<span class="text-sm text-slate-700 dark:text-slate-200">Blé Tendre</span>
+</div>
+</td>
+<td class="py-4 px-6 text-sm text-slate-600">Rendement Moyen</td>
+<td class="py-4 px-6 text-sm font-bold text-slate-900 dark:text-white text-right">8.2 t/ha</td>
+<td class="py-4 px-6 text-right">
+<span class="inline-flex items-center text-xs font-medium text-green-600 bg-green-50 px-2 py-0.5 rounded-full">
+                                            +2.5%
+                                        </span>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-700/50 transition-colors">
+<td class="py-4 px-6 text-sm text-slate-600 dark:text-slate-300">02 Oct 2024</td>
+<td class="py-4 px-6 text-sm font-medium text-slate-900 dark:text-white">Ferme du Nord</td>
+<td class="py-4 px-6">
+<div class="flex items-center gap-2">
+<span class="h-2 w-2 rounded-full bg-amber-400"></span>
+<span class="text-sm text-slate-700 dark:text-slate-200">Blé Tendre</span>
+</div>
+</td>
+<td class="py-4 px-6 text-sm text-slate-600">Qualité (Humidité)</td>
+<td class="py-4 px-6 text-sm font-bold text-slate-900 dark:text-white text-right">14.5%</td>
+<td class="py-4 px-6 text-right">
+<span class="inline-flex items-center text-xs font-medium text-slate-500 bg-slate-100 px-2 py-0.5 rounded-full">
+                                            Stable
+                                        </span>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-700/50 transition-colors">
+<td class="py-4 px-6 text-sm text-slate-600 dark:text-slate-300">28 Sep 2024</td>
+<td class="py-4 px-6 text-sm font-medium text-slate-900 dark:text-white">Exploitation Sud</td>
+<td class="py-4 px-6">
+<div class="flex items-center gap-2">
+<span class="h-2 w-2 rounded-full bg-yellow-400"></span>
+<span class="text-sm text-slate-700 dark:text-slate-200">Maïs Grain</span>
+</div>
+</td>
+<td class="py-4 px-6 text-sm text-slate-600">Volume Récolté</td>
+<td class="py-4 px-6 text-sm font-bold text-slate-900 dark:text-white text-right">110.5 T</td>
+<td class="py-4 px-6 text-right">
+<span class="inline-flex items-center text-xs font-medium text-green-600 bg-green-50 px-2 py-0.5 rounded-full">
+                                            +12%
+                                        </span>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-700/50 transition-colors">
+<td class="py-4 px-6 text-sm text-slate-600 dark:text-slate-300">25 Sep 2024</td>
+<td class="py-4 px-6 text-sm font-medium text-slate-900 dark:text-white">Exploitation Sud</td>
+<td class="py-4 px-6">
+<div class="flex items-center gap-2">
+<span class="h-2 w-2 rounded-full bg-yellow-400"></span>
+<span class="text-sm text-slate-700 dark:text-slate-200">Maïs Grain</span>
+</div>
+</td>
+<td class="py-4 px-6 text-sm text-slate-600">Anomalies</td>
+<td class="py-4 px-6 text-sm font-bold text-agri-red text-right">2</td>
+<td class="py-4 px-6 text-right">
+<span class="inline-flex items-center text-xs font-medium text-red-600 bg-red-50 px-2 py-0.5 rounded-full">
+                                            Critique
+                                        </span>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-700/50 transition-colors">
+<td class="py-4 px-6 text-sm text-slate-600 dark:text-slate-300">20 Sep 2024</td>
+<td class="py-4 px-6 text-sm font-medium text-slate-900 dark:text-white">Ferme du Nord</td>
+<td class="py-4 px-6">
+<div class="flex items-center gap-2">
+<span class="h-2 w-2 rounded-full bg-yellow-500"></span>
+<span class="text-sm text-slate-700 dark:text-slate-200">Colza</span>
+</div>
+</td>
+<td class="py-4 px-6 text-sm text-slate-600">Rendement Moyen</td>
+<td class="py-4 px-6 text-sm font-bold text-slate-900 dark:text-white text-right">3.8 t/ha</td>
+<td class="py-4 px-6 text-right">
+<span class="inline-flex items-center text-xs font-medium text-red-600 bg-red-50 px-2 py-0.5 rounded-full">
+                                            -1.2%
+                                        </span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="px-6 py-4 border-t border-slate-200 dark:border-slate-700 flex items-center justify-between">
+<p class="text-sm text-slate-500 dark:text-slate-400">
+                            Affichage de <span class="font-medium text-slate-900 dark:text-white">1</span> à <span class="font-medium text-slate-900 dark:text-white">5</span> sur <span class="font-medium text-slate-900 dark:text-white">42</span> entrées
+                        </p>
+<div class="flex items-center gap-2">
+<button class="px-3 py-1 border border-slate-200 dark:border-slate-700 rounded-lg text-sm text-slate-500 hover:bg-slate-50 dark:hover:bg-slate-700 disabled:opacity-50 transition-colors" disabled="">
+                                Précédent
+                            </button>
+<button class="px-3 py-1 border border-slate-200 dark:border-slate-700 rounded-lg text-sm text-slate-500 hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors">
+                                Suivant
+                            </button>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</div>
+
+</body></html>

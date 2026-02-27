@@ -1,0 +1,401 @@
+@import '../../../styles.scss';
+
+.signup-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2.5rem 1rem;
+  background-color: $primary-light;
+
+  .signup-header {
+    margin-bottom: 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    .logo-box {
+      height: 4rem;
+      width: 4rem;
+      background-color: $primary;
+      border-radius: 0.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 15px -3px rgba($primary, 0.3);
+      margin-bottom: 1rem;
+
+      span {
+        color: white;
+        font-size: 32px;
+      }
+    }
+
+    h1 {
+      color: $slate-900;
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin: 0;
+    }
+  }
+
+  .signup-card {
+    width: 100%;
+    max-width: 800px;
+    background-color: white;
+    border-radius: 0.75rem;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    border: 1px solid $slate-100;
+
+    .card-banner {
+      height: 10rem;
+      width: 100%;
+      background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBJWlOB89b2NMw2YQCMZCMJBhoCJFzFrjRkRhFmNraYDdsEQJmNrEv9s_CTj_BGVC72nzxUu3Jb_gTF-YyG5vyIqR1pjXNcJB47SMi_WCEqObqwoo0ivXCKCEF8duFc2mVmOQUm2P3F_guMa-jCLD0_qF6Kg4-uo-aCjRQN1tpOtFTYepp13DLgT1uLfmE3npOoXCsereA1c-sc8K-F6oECYpg0v2BVB70JUY07g2THmRSE-QChsrHdhppqR4iYJ0b0iHnA3YEHoTk');
+      background-size: cover;
+      background-position: center;
+      position: relative;
+
+      .banner-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to top, rgba(0, 0, 0, 0.7), transparent);
+      }
+
+      .banner-content {
+        position: absolute;
+        bottom: 1.5rem;
+        left: 2rem;
+
+        h2 {
+          color: white;
+          font-size: 1.5rem;
+          font-weight: 700;
+          margin: 0;
+          text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        p {
+          color: $slate-200;
+          font-size: 0.875rem;
+          font-weight: 500;
+          margin: 0.25rem 0 0 0;
+          text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+      }
+    }
+
+    .card-body {
+      padding: 2rem;
+
+      .signup-form {
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
+
+        .form-section {
+          .section-header {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid $slate-100;
+
+            span {
+              color: $primary;
+              font-size: 20px;
+            }
+
+            h3 {
+              color: $slate-800;
+              font-weight: 700;
+              font-size: 1.125rem;
+              margin: 0;
+            }
+          }
+
+          .grid-row {
+            display: grid;
+            grid-template-cols: 1fr;
+            gap: 1.25rem;
+
+            @media (min-width: 768px) {
+              grid-template-cols: 1fr 1fr;
+            }
+
+            &.items-start {
+              align-items: start;
+            }
+          }
+        }
+      }
+    }
+
+    .card-footer {
+      background-color: $slate-50;
+      border-top: 1px solid $slate-100;
+      padding: 0.75rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      color: $slate-400;
+      font-size: 0.75rem;
+
+      span:first-child {
+        font-size: 14px;
+      }
+    }
+  }
+
+  .signup-footer {
+    margin-top: 2rem;
+    text-align: center;
+
+    .status {
+      color: $slate-500;
+      font-size: 0.875rem;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.375rem;
+      margin-bottom: 0.5rem;
+
+      span {
+        font-size: 16px;
+        color: $primary;
+      }
+    }
+
+    .copyright {
+      color: $slate-400;
+      font-size: 0.75rem;
+      margin: 0;
+    }
+  }
+}
+
+// Reusable form styles
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+
+  label {
+    color: $slate-900;
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+}
+
+.form-control {
+  width: 100%;
+  border-radius: 0.5rem;
+  border: 1px solid $slate-300;
+  background-color: white;
+  color: $slate-900;
+  padding: 0.625rem 0.875rem;
+  height: 2.75rem;
+  font-size: 0.875rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+
+  &:focus {
+    outline: none;
+    border-color: $primary;
+    box-shadow: 0 0 0 3px rgba($primary, 0.1);
+  }
+
+  &::placeholder {
+    color: $slate-400;
+  }
+}
+
+select.form-control {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%2394a3b8'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  background-size: 1.25rem;
+  padding-right: 2.5rem;
+}
+
+.input-with-icon {
+  position: relative;
+
+  .icon {
+    position: absolute;
+    left: 0.75rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: $slate-400;
+    font-size: 20px;
+    pointer-events: none;
+  }
+
+  .form-control {
+    padding-left: 2.5rem;
+  }
+}
+
+.input-with-icon-right {
+  position: relative;
+
+  .icon-left {
+    position: absolute;
+    left: 0.75rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: $slate-400;
+    font-size: 20px;
+    pointer-events: none;
+  }
+
+  .form-control {
+    padding-left: 2.5rem;
+    padding-right: 2.5rem;
+  }
+
+  .icon-toggle {
+    position: absolute;
+    right: 0.75rem;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: $slate-400;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+
+    &:hover {
+      color: $slate-600;
+    }
+
+    span {
+      font-size: 20px;
+    }
+  }
+}
+
+.password-strength {
+  margin-top: 0.25rem;
+
+  .strength-bar {
+    width: 100%;
+    background-color: $slate-200;
+    border-radius: 9999px;
+    height: 0.375rem;
+    overflow: hidden;
+
+    .strength-fill {
+      height: 100%;
+      border-radius: 9999px;
+
+      &.medium {
+        width: 33.33%;
+        background-color: #facc15; // yellow-400
+      }
+    }
+  }
+
+  .strength-text {
+    font-size: 0.75rem;
+    font-weight: 500;
+    margin: 0.25rem 0 0 0;
+
+    &.text-warning {
+      color: #ca8a04; // yellow-600
+    }
+  }
+}
+
+.password-rules {
+  background-color: rgba($slate-50, 0.5);
+  padding: 1rem;
+  border-radius: 0.5rem;
+  border: 1px solid $slate-100;
+
+  h4 {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: $slate-500;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin: 0 0 0.5rem 0;
+  }
+
+  ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+
+    li {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.75rem;
+      color: $slate-600;
+
+      span {
+        font-size: 14px;
+        color: $slate-400;
+
+        &.checked {
+          color: #22c55e; // green-500
+        }
+      }
+    }
+  }
+}
+
+.form-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding-top: 1rem;
+
+  .btn-link {
+    text-align: center;
+    color: $slate-500;
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: color 0.2s;
+
+    &:hover {
+      color: $slate-800;
+    }
+  }
+}
+
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.875rem 1rem;
+  border-radius: 0.5rem;
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  border: none;
+  width: 100%;
+
+  &.btn-primary {
+    background-color: $primary;
+    color: white;
+    box-shadow: 0 4px 6px -1px rgba($primary, 0.2);
+
+    &:hover {
+      background-color: $primary-dark;
+      box-shadow: 0 10px 15px -3px rgba($primary, 0.3);
+    }
+  }
+}

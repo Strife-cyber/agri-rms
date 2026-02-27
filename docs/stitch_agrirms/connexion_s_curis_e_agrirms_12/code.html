@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Gestion des Exploitations AgriRMS - Création</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#4CAF50",
+                        "primary-dark": "#388E3C",
+                        "background-light": "#f5f7f8",
+                        "background-dark": "#101822",
+                        "agri-green": "#E8F5E9",
+                        "agri-soft-red": "#FFEBEE",
+                        "agri-red": "#EF5350",
+                        "accent-green": "#66BB6A"
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+</head>
+<body class="font-display bg-background-light dark:bg-background-dark min-h-screen flex flex-col antialiased selection:bg-primary/20 selection:text-primary overflow-hidden">
+<nav class="bg-white dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700 h-16 px-6 flex items-center justify-between sticky top-0 z-20 shadow-sm">
+<div class="flex items-center gap-3">
+<div class="h-9 w-9 bg-primary rounded-lg flex items-center justify-center shadow-md shadow-primary/20">
+<span class="material-symbols-outlined text-white text-[20px]">agriculture</span>
+</div>
+<h1 class="text-slate-900 dark:text-white text-xl font-bold tracking-tight">AgriRMS</h1>
+</div>
+<div class="flex items-center gap-6">
+<div class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-500">
+<a class="hover:text-slate-800 dark:hover:text-slate-200 transition-colors" href="#">Tableau de bord</a>
+<a class="text-primary font-bold" href="#">Exploitations</a>
+<a class="hover:text-slate-800 dark:hover:text-slate-200 transition-colors" href="#">Parcelles</a>
+<a class="hover:text-slate-800 dark:hover:text-slate-200 transition-colors" href="#">Activités</a>
+<a class="hover:text-slate-800 dark:hover:text-slate-200 transition-colors" href="#">Stocks</a>
+<a class="hover:text-slate-800 dark:hover:text-slate-200 transition-colors" href="#">Analyses</a>
+</div>
+<div class="flex items-center gap-3 pl-6 border-l border-slate-200 dark:border-slate-700">
+<button class="relative p-2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 transition-colors rounded-full hover:bg-slate-100 dark:hover:bg-slate-700">
+<span class="material-symbols-outlined text-[24px]">notifications</span>
+<span class="absolute top-2 right-2 h-2 w-2 bg-red-500 rounded-full border border-white dark:border-slate-800"></span>
+</button>
+<div class="h-8 w-8 rounded-full bg-slate-200 overflow-hidden border border-slate-300">
+<img alt="User" class="h-full w-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDuy6R5yRxOYx23pL5VuuZkg9INWM3Bou2qTaxQyJ-Teu3H89nI8SS-uIhYK23Cy5vsJC8rXVP4z-U1lWOdq056DashTs0h6KfDGTMoEcyFhK9DTwJYzm_zyVjFq2Srj3DZ-rjVuUmahEWlDcqvmwVaZTiN7hcyXR31OPIZx_RfN6HrcSV2NO6ZrTaUNjFJHWYLI1Ehm6_aNrFs5XGt5NPYe2dHC46wVjTjwCSgb1ql1WUyzeAnpz1kKgZH4Rt1UOOxOhb_KgEcs2k"/>
+</div>
+</div>
+</div>
+</nav>
+<main class="flex-1 p-6 md:p-8 max-w-7xl mx-auto w-full space-y-6">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div>
+<h2 class="text-2xl font-bold text-slate-900 dark:text-white">Gestion des exploitations</h2>
+<p class="text-sm text-slate-500 dark:text-slate-400">Gérez vos sites de production et leurs caractéristiques</p>
+</div>
+<div class="flex flex-wrap items-center gap-3 w-full md:w-auto">
+<div class="relative flex-1 md:flex-none min-w-[200px]">
+<span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+<span class="material-symbols-outlined text-[20px]">search</span>
+</span>
+<input class="form-input block w-full pl-10 pr-3 py-2 text-sm border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent text-slate-700 shadow-sm" placeholder="Rechercher une exploitation..." type="text"/>
+</div>
+<button class="bg-primary hover:bg-primary-dark text-white px-4 py-2 rounded-lg transition-colors flex items-center justify-center gap-2 shadow-sm font-medium">
+<span class="material-symbols-outlined text-[20px]">add_circle</span>
+                    Nouvelle exploitation
+                </button>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+<div class="bg-white dark:bg-slate-800 rounded-xl border border-agri-green dark:border-slate-700 shadow-sm hover:shadow-md transition-all duration-200 flex flex-col h-full overflow-hidden group">
+<div class="h-32 w-full bg-slate-100 dark:bg-slate-700 relative bg-cover bg-center" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBJWlOB89b2NMw2YQCMZCMJBhoCJFzFrjRkRhFmNraYDdsEQJmNrEv9s_CTj_BGVC72nzxUu3Jb_gTF-YyG5vyIqR1pjXNcJB47SMi_WCEqObqwoo0ivXCKCEF8duFc2mVmOQUm2P3F_guMa-jCLD0_qF6Kg4-uo-aCjRQN1tpOtFTYepp13DLgT1uLfmE3npOoXCsereA1c-sc8K-F6oECYpg0v2BVB70JUY07g2THmRSE-QChsrHdhppqR4iYJ0b0iHnA3YEHoTk');">
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+<div class="absolute bottom-3 left-4">
+<h3 class="text-lg font-bold text-white">Ferme Nord - Les Hauts</h3>
+<p class="text-xs text-white/80 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">location_on</span>
+                            Saint-Quentin, Picardie
+                        </p>
+</div>
+<div class="absolute top-3 right-3 bg-white/90 dark:bg-slate-800/90 backdrop-blur px-2 py-1 rounded text-xs font-bold text-primary flex items-center gap-1 shadow-sm">
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+                        Actif
+                    </div>
+</div>
+<div class="p-5 flex-1 flex flex-col gap-4">
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-agri-green/50 dark:bg-slate-900/50 p-2.5 rounded-lg border border-agri-green dark:border-slate-700">
+<span class="text-xs text-slate-500 dark:text-slate-400 block mb-0.5">Superficie Totale</span>
+<div class="font-bold text-slate-800 dark:text-white flex items-baseline gap-1">
+                                245 <span class="text-xs font-medium text-slate-500">ha</span>
+</div>
+</div>
+<div class="bg-agri-green/50 dark:bg-slate-900/50 p-2.5 rounded-lg border border-agri-green dark:border-slate-700">
+<span class="text-xs text-slate-500 dark:text-slate-400 block mb-0.5">Parcelles</span>
+<div class="font-bold text-slate-800 dark:text-white flex items-baseline gap-1">
+                                12 <span class="text-xs font-medium text-slate-500">unités</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-3 p-3 rounded-lg border border-slate-100 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/30">
+<div class="h-8 w-8 rounded-full bg-slate-200 overflow-hidden border border-slate-300">
+<img alt="Responsable" class="h-full w-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDuy6R5yRxOYx23pL5VuuZkg9INWM3Bou2qTaxQyJ-Teu3H89nI8SS-uIhYK23Cy5vsJC8rXVP4z-U1lWOdq056DashTs0h6KfDGTMoEcyFhK9DTwJYzm_zyVjFq2Srj3DZ-rjVuUmahEWlDcqvmwVaZTiN7hcyXR31OPIZx_RfN6HrcSV2NO6ZrTaUNjFJHWYLI1Ehm6_aNrFs5XGt5NPYe2dHC46wVjTjwCSgb1ql1WUyzeAnpz1kKgZH4Rt1UOOxOhb_KgEcs2k"/>
+</div>
+<div>
+<p class="text-xs text-slate-500 dark:text-slate-400">Responsable</p>
+<p class="text-sm font-semibold text-slate-900 dark:text-white">Jean Dupont</p>
+</div>
+</div>
+<div class="mt-auto pt-4 flex items-center justify-between gap-2 border-t border-slate-100 dark:border-slate-700">
+<div class="flex gap-2">
+<button class="text-slate-500 hover:text-primary transition-colors p-1.5 rounded hover:bg-agri-green dark:hover:bg-slate-700 tooltip-trigger" title="Éditer">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+<button class="text-slate-500 hover:text-primary transition-colors p-1.5 rounded hover:bg-agri-green dark:hover:bg-slate-700" title="Accéder aux parcelles">
+<span class="material-symbols-outlined text-[20px]">grid_view</span>
+</button>
+</div>
+<button class="text-xs font-bold text-primary hover:text-primary-dark transition-colors px-3 py-1.5 rounded border border-primary/20 hover:border-primary/50 hover:bg-primary/5">
+                            Voir détails
+                        </button>
+</div>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-800 rounded-xl border border-agri-green dark:border-slate-700 shadow-sm hover:shadow-md transition-all duration-200 flex flex-col h-full overflow-hidden group">
+<div class="h-32 w-full bg-slate-100 dark:bg-slate-700 relative bg-cover bg-center" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBJWlOB89b2NMw2YQCMZCMJBhoCJFzFrjRkRhFmNraYDdsEQJmNrEv9s_CTj_BGVC72nzxUu3Jb_gTF-YyG5vyIqR1pjXNcJB47SMi_WCEqObqwoo0ivXCKCEF8duFc2mVmOQUm2P3F_guMa-jCLD0_qF6Kg4-uo-aCjRQN1tpOtFTYepp13DLgT1uLfmE3npOoXCsereA1c-sc8K-F6oECYpg0v2BVB70JUY07g2THmRSE-QChsrHdhppqR4iYJ0b0iHnA3YEHoTk'); filter: hue-rotate(45deg);">
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+<div class="absolute bottom-3 left-4">
+<h3 class="text-lg font-bold text-white">Domaine Sud - Vallon</h3>
+<p class="text-xs text-white/80 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">location_on</span>
+                            Avignon, Provence
+                        </p>
+</div>
+<div class="absolute top-3 right-3 bg-white/90 dark:bg-slate-800/90 backdrop-blur px-2 py-1 rounded text-xs font-bold text-primary flex items-center gap-1 shadow-sm">
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+                        Actif
+                    </div>
+</div>
+<div class="p-5 flex-1 flex flex-col gap-4">
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-agri-green/50 dark:bg-slate-900/50 p-2.5 rounded-lg border border-agri-green dark:border-slate-700">
+<span class="text-xs text-slate-500 dark:text-slate-400 block mb-0.5">Superficie Totale</span>
+<div class="font-bold text-slate-800 dark:text-white flex items-baseline gap-1">
+                                180 <span class="text-xs font-medium text-slate-500">ha</span>
+</div>
+</div>
+<div class="bg-agri-green/50 dark:bg-slate-900/50 p-2.5 rounded-lg border border-agri-green dark:border-slate-700">
+<span class="text-xs text-slate-500 dark:text-slate-400 block mb-0.5">Parcelles</span>
+<div class="font-bold text-slate-800 dark:text-white flex items-baseline gap-1">
+                                8 <span class="text-xs font-medium text-slate-500">unités</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-3 p-3 rounded-lg border border-slate-100 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/30">
+<div class="h-8 w-8 rounded-full bg-amber-200 overflow-hidden border border-amber-300 flex items-center justify-center text-amber-700 font-bold text-xs">
+                            MR
+                        </div>
+<div>
+<p class="text-xs text-slate-500 dark:text-slate-400">Responsable</p>
+<p class="text-sm font-semibold text-slate-900 dark:text-white">Marie Roux</p>
+</div>
+</div>
+<div class="mt-auto pt-4 flex items-center justify-between gap-2 border-t border-slate-100 dark:border-slate-700">
+<div class="flex gap-2">
+<button class="text-slate-500 hover:text-primary transition-colors p-1.5 rounded hover:bg-agri-green dark:hover:bg-slate-700" title="Éditer">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+<button class="text-slate-500 hover:text-primary transition-colors p-1.5 rounded hover:bg-agri-green dark:hover:bg-slate-700" title="Accéder aux parcelles">
+<span class="material-symbols-outlined text-[20px]">grid_view</span>
+</button>
+</div>
+<button class="text-xs font-bold text-primary hover:text-primary-dark transition-colors px-3 py-1.5 rounded border border-primary/20 hover:border-primary/50 hover:bg-primary/5">
+                            Voir détails
+                        </button>
+</div>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-800 rounded-xl border border-agri-green dark:border-slate-700 shadow-sm hover:shadow-md transition-all duration-200 flex flex-col h-full overflow-hidden group">
+<div class="h-32 w-full bg-slate-100 dark:bg-slate-700 relative bg-cover bg-center" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBJWlOB89b2NMw2YQCMZCMJBhoCJFzFrjRkRhFmNraYDdsEQJmNrEv9s_CTj_BGVC72nzxUu3Jb_gTF-YyG5vyIqR1pjXNcJB47SMi_WCEqObqwoo0ivXCKCEF8duFc2mVmOQUm2P3F_guMa-jCLD0_qF6Kg4-uo-aCjRQN1tpOtFTYepp13DLgT1uLfmE3npOoXCsereA1c-sc8K-F6oECYpg0v2BVB70JUY07g2THmRSE-QChsrHdhppqR4iYJ0b0iHnA3YEHoTk'); filter: sepia(30%);">
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+<div class="absolute bottom-3 left-4">
+<h3 class="text-lg font-bold text-white">Exploitation Ouest - Plaine</h3>
+<p class="text-xs text-white/80 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">location_on</span>
+                            Rennes, Bretagne
+                        </p>
+</div>
+<div class="absolute top-3 right-3 bg-white/90 dark:bg-slate-800/90 backdrop-blur px-2 py-1 rounded text-xs font-bold text-amber-600 flex items-center gap-1 shadow-sm">
+<span class="material-symbols-outlined text-[14px]">pending</span>
+                        Maintenance
+                    </div>
+</div>
+<div class="p-5 flex-1 flex flex-col gap-4">
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-agri-green/50 dark:bg-slate-900/50 p-2.5 rounded-lg border border-agri-green dark:border-slate-700">
+<span class="text-xs text-slate-500 dark:text-slate-400 block mb-0.5">Superficie Totale</span>
+<div class="font-bold text-slate-800 dark:text-white flex items-baseline gap-1">
+                                310 <span class="text-xs font-medium text-slate-500">ha</span>
+</div>
+</div>
+<div class="bg-agri-green/50 dark:bg-slate-900/50 p-2.5 rounded-lg border border-agri-green dark:border-slate-700">
+<span class="text-xs text-slate-500 dark:text-slate-400 block mb-0.5">Parcelles</span>
+<div class="font-bold text-slate-800 dark:text-white flex items-baseline gap-1">
+                                18 <span class="text-xs font-medium text-slate-500">unités</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-3 p-3 rounded-lg border border-slate-100 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/30">
+<div class="h-8 w-8 rounded-full bg-blue-200 overflow-hidden border border-blue-300 flex items-center justify-center text-blue-700 font-bold text-xs">
+                            PL
+                        </div>
+<div>
+<p class="text-xs text-slate-500 dark:text-slate-400">Responsable</p>
+<p class="text-sm font-semibold text-slate-900 dark:text-white">Pierre Lefebvre</p>
+</div>
+</div>
+<div class="mt-auto pt-4 flex items-center justify-between gap-2 border-t border-slate-100 dark:border-slate-700">
+<div class="flex gap-2">
+<button class="text-slate-500 hover:text-primary transition-colors p-1.5 rounded hover:bg-agri-green dark:hover:bg-slate-700" title="Éditer">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+<button class="text-slate-500 hover:text-primary transition-colors p-1.5 rounded hover:bg-agri-green dark:hover:bg-slate-700" title="Accéder aux parcelles">
+<span class="material-symbols-outlined text-[20px]">grid_view</span>
+</button>
+</div>
+<button class="text-xs font-bold text-primary hover:text-primary-dark transition-colors px-3 py-1.5 rounded border border-primary/20 hover:border-primary/50 hover:bg-primary/5">
+                            Voir détails
+                        </button>
+</div>
+</div>
+</div>
+<button class="group bg-slate-50 dark:bg-slate-800/50 rounded-xl border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-primary dark:hover:border-primary hover:bg-agri-green/30 dark:hover:bg-slate-800 transition-all duration-200 flex flex-col items-center justify-center h-full min-h-[300px]">
+<div class="h-16 w-16 rounded-full bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 group-hover:border-primary group-hover:text-primary text-slate-400 flex items-center justify-center transition-colors mb-4 shadow-sm">
+<span class="material-symbols-outlined text-[32px]">add</span>
+</div>
+<h3 class="text-lg font-bold text-slate-700 dark:text-slate-300 group-hover:text-primary transition-colors">Ajouter une exploitation</h3>
+<p class="text-sm text-slate-500 text-center max-w-[200px] mt-2">Configurez un nouveau site, ses parcelles et ses équipes.</p>
+</button>
+</div>
+</main>
+<footer class="mt-auto py-6 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-center">
+<p class="text-slate-400 dark:text-slate-500 text-xs">
+             © 2024 AgriRMS • Plateforme de gestion agricole sécurisée v2.1
+        </p>
+</footer>
+<div class="fixed inset-0 z-50 flex items-center justify-center p-4" id="modal-new-exploitation">
+<div class="absolute inset-0 bg-slate-900/60 backdrop-blur-sm"></div>
+<div class="relative bg-white dark:bg-slate-800 w-full max-w-2xl rounded-2xl shadow-2xl overflow-hidden border border-slate-100 dark:border-slate-700 flex flex-col max-h-[90vh]">
+<div class="px-6 py-5 border-b border-slate-100 dark:border-slate-700 flex items-center justify-between bg-agri-green/30 dark:bg-slate-900/50">
+<div class="flex items-center gap-3">
+<div class="h-10 w-10 bg-primary/10 rounded-full flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">domain_add</span>
+</div>
+<div>
+<h3 class="text-lg font-bold text-slate-900 dark:text-white">Ajouter une nouvelle exploitation</h3>
+<p class="text-xs text-slate-500 dark:text-slate-400">Renseignez les informations de votre site de production</p>
+</div>
+</div>
+<button class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 transition-colors p-1 rounded-full hover:bg-slate-100 dark:hover:bg-slate-700">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<div class="p-6 overflow-y-auto">
+<form action="#" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="space-y-4">
+<h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Informations Générales</h4>
+<div>
+<label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1" for="name">Nom de l'exploitation</label>
+<div class="relative">
+<span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+<span class="material-symbols-outlined text-[18px]">gite</span>
+</span>
+<input class="form-input block w-full pl-9 pr-3 py-2.5 text-sm border-slate-200 dark:border-slate-600 rounded-lg focus:ring-2 focus:ring-primary/20 focus:border-primary placeholder-slate-400 dark:bg-slate-900 dark:text-white transition-all shadow-sm" id="name" placeholder="Ex: Ferme des Vallons" required="" type="text"/>
+</div>
+</div>
+<div>
+<label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1" for="manager">Responsable</label>
+<div class="relative">
+<span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+<span class="material-symbols-outlined text-[18px]">person</span>
+</span>
+<select class="form-select block w-full pl-9 pr-10 py-2.5 text-sm border-slate-200 dark:border-slate-600 rounded-lg focus:ring-2 focus:ring-primary/20 focus:border-primary bg-white dark:bg-slate-900 dark:text-white shadow-sm" id="manager">
+<option value="">Sélectionner un responsable</option>
+<option value="1">Jean Dupont</option>
+<option value="2">Marie Roux</option>
+<option value="3">Pierre Lefebvre</option>
+</select>
+</div>
+</div>
+<div>
+<label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1" for="culture">Type de culture dominant</label>
+<div class="relative">
+<span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+<span class="material-symbols-outlined text-[18px]">grass</span>
+</span>
+<select class="form-select block w-full pl-9 pr-10 py-2.5 text-sm border-slate-200 dark:border-slate-600 rounded-lg focus:ring-2 focus:ring-primary/20 focus:border-primary bg-white dark:bg-slate-900 dark:text-white shadow-sm" id="culture">
+<option value="polyculture">Polyculture</option>
+<option value="cereales">Céréales</option>
+<option value="elevage">Élevage</option>
+<option value="viticulture">Viticulture</option>
+<option value="maraichage">Maraîchage</option>
+</select>
+</div>
+</div>
+</div>
+<div class="space-y-4">
+<h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Localisation &amp; Taille</h4>
+<div>
+<label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1" for="location">Adresse / Ville</label>
+<div class="relative">
+<span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+<span class="material-symbols-outlined text-[18px]">location_on</span>
+</span>
+<input class="form-input block w-full pl-9 pr-3 py-2.5 text-sm border-slate-200 dark:border-slate-600 rounded-lg focus:ring-2 focus:ring-primary/20 focus:border-primary placeholder-slate-400 dark:bg-slate-900 dark:text-white transition-all shadow-sm" id="location" placeholder="Ex: Saint-Quentin, 02100" type="text"/>
+</div>
+</div>
+<div>
+<label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1" for="size">Superficie totale (ha)</label>
+<div class="relative">
+<span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+<span class="material-symbols-outlined text-[18px]">square_foot</span>
+</span>
+<input class="form-input block w-full pl-9 pr-3 py-2.5 text-sm border-slate-200 dark:border-slate-600 rounded-lg focus:ring-2 focus:ring-primary/20 focus:border-primary placeholder-slate-400 dark:bg-slate-900 dark:text-white transition-all shadow-sm" id="size" placeholder="0.00" step="0.01" type="number"/>
+</div>
+</div>
+<div>
+<label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1" for="subsidiary">Filiale rattachée</label>
+<div class="relative">
+<span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+<span class="material-symbols-outlined text-[18px]">hub</span>
+</span>
+<input class="form-input block w-full pl-9 pr-3 py-2.5 text-sm border-slate-200 dark:border-slate-600 rounded-lg focus:ring-2 focus:ring-primary/20 focus:border-primary placeholder-slate-400 dark:bg-slate-900 dark:text-white transition-all shadow-sm" id="subsidiary" placeholder="Ex: Groupe AgriNord" type="text"/>
+</div>
+</div>
+</div>
+</form>
+</div>
+<div class="px-6 py-4 bg-slate-50 dark:bg-slate-900/50 border-t border-slate-100 dark:border-slate-700 flex justify-end gap-3">
+<button class="px-4 py-2 text-sm font-semibold text-slate-600 dark:text-slate-300 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors focus:ring-2 focus:ring-slate-200">
+                Annuler
+            </button>
+<button class="px-4 py-2 text-sm font-semibold text-white bg-primary hover:bg-primary-dark rounded-lg shadow-sm transition-colors flex items-center gap-2 focus:ring-2 focus:ring-primary/30 focus:ring-offset-1">
+<span class="material-symbols-outlined text-[18px]">save</span>
+                Enregistrer l'exploitation
+            </button>
+</div>
+</div>
+</div>
+</body></html>

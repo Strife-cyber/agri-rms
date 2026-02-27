@@ -1,0 +1,318 @@
+<header class="main-header">
+  <div class="logo-container" routerLink="/">
+    <div class="logo-icon">
+      <span class="material-symbols-outlined">agriculture</span>
+    </div>
+    <h1 class="logo-text">AgriRMS</h1>
+  </div>
+  <nav class="main-nav">
+    <a class="nav-link active" routerLink="/">Accueil</a>
+    <a class="nav-link" href="#features">Fonctionnalités</a>
+    <a class="nav-link" href="#modules">Modules</a>
+    <a class="nav-link" href="#security">Sécurité</a>
+    <a class="nav-link" routerLink="/contact">Contact</a>
+  </nav>
+  <div class="header-actions">
+    <button class="btn btn-outline hide-mobile" routerLink="/auth/register">Créer un compte</button>
+    <button class="btn btn-primary" routerLink="/auth/login">Se connecter</button>
+  </div>
+</header>
+
+<main>
+  <section class="hero-section">
+    <div class="hero-gradient"></div>
+    <div class="hero-blob"></div>
+    <div class="container hero-container">
+      <div class="hero-content">
+        <div class="badge">
+          <span class="dot"></span>
+          Nouvelle version 2.1 disponible
+        </div>
+        <h2 class="hero-title">
+          Pilotez vos exploitations agricoles avec <span class="highlight">données, cartes et indicateurs</span>
+        </h2>
+        <p class="hero-description">
+          AgriRMS centralise toutes vos données d'exploitation en une plateforme sécurisée. Optimisez vos rendements, suivez vos coûts et prenez les meilleures décisions agronomiques.
+        </p>
+        <div class="hero-actions">
+          <button class="btn btn-primary btn-large" routerLink="/auth/login">Se connecter</button>
+          <button class="btn btn-white btn-large" routerLink="/demo">
+            <span class="material-symbols-outlined">play_circle</span>
+            Demander une démo
+          </button>
+        </div>
+        <div class="hero-social-proof">
+          <div class="avatar-group">
+            <div class="avatar"></div>
+            <div class="avatar"></div>
+            <div class="avatar"></div>
+          </div>
+          <p>Déjà adopté par +500 exploitations</p>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="dashboard-preview">
+          <div class="window-header">
+            <div class="dot red"></div>
+            <div class="dot yellow"></div>
+            <div class="dot green"></div>
+          </div>
+          <div class="dashboard-content">
+            <div class="content-header">
+              <h3>Vue d'ensemble</h3>
+              <div class="content-actions">
+                <div class="dummy-select"></div>
+                <div class="filter-btn">
+                  <span class="material-symbols-outlined">filter_list</span>
+                </div>
+              </div>
+            </div>
+            <div class="stats-grid">
+              <div class="stat-card">
+                <div class="stat-label">Rendement</div>
+                <div class="stat-value">8.4 t/ha</div>
+                <div class="stat-trend plus">+5.2%</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-label">Marge Est.</div>
+                <div class="stat-value">320 €/ha</div>
+                <div class="stat-trend plus">+1.8%</div>
+              </div>
+              <div class="stat-card alert">
+                <div class="alert-icon">
+                  <span class="material-symbols-outlined">warning</span>
+                </div>
+                <div class="stat-label">Alertes</div>
+                <div class="stat-value">3</div>
+                <div class="stat-trend minus">Critiques</div>
+              </div>
+            </div>
+            <div class="charts-grid">
+              <div class="main-chart">
+                <div class="chart-line"></div>
+                <div class="bars">
+                  <div class="bar" style="height: 40%"></div>
+                  <div class="bar" style="height: 60%"></div>
+                  <div class="bar" style="height: 50%"></div>
+                  <div class="bar" style="height: 80%"></div>
+                </div>
+              </div>
+              <div class="mini-map">
+                <div class="map-bg"></div>
+                <div class="map-target"></div>
+                <div class="map-pulse"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="system-status floating">
+          <div class="status-icon">
+            <span class="material-symbols-outlined">check_circle</span>
+          </div>
+          <div class="status-info">
+            <p class="label">Statut Système</p>
+            <p class="value">100% Opérationnel</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="features-section" id="features">
+    <div class="container">
+      <div class="section-header">
+        <h2>Pourquoi choisir AgriRMS ?</h2>
+        <p>Une solution complète conçue par des experts agronomes pour les professionnels de l'agriculture moderne.</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">
+            <span class="material-symbols-outlined">qr_code_2</span>
+          </div>
+          <h3>Traçabilité complète</h3>
+          <p>De la semence à la récolte, gardez un historique précis de chaque intervention.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <span class="material-symbols-outlined">location_on</span>
+          </div>
+          <h3>Suivi terrain</h3>
+          <p>Cartographie interactive de vos parcelles et suivi des activités en temps réel.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <span class="material-symbols-outlined">inventory</span>
+          </div>
+          <h3>Stocks maîtrisés</h3>
+          <p>Gestion précise des intrants, engrais et phytosanitaires avec alertes de seuil.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <span class="material-symbols-outlined">analytics</span>
+          </div>
+          <h3>Aide à la décision</h3>
+          <p>Tableaux de bord KPI et rapports automatisés pour piloter votre rentabilité.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="modules-section" id="modules">
+    <div class="container">
+      <div class="modules-header">
+        <div class="header-text">
+          <h2>Une suite modulaire complète</h2>
+          <p>Activez uniquement les modules dont vous avez besoin pour gérer votre exploitation.</p>
+        </div>
+        <button class="view-all" routerLink="/modules">
+          Voir tous les modules <span class="material-symbols-outlined">arrow_forward</span>
+        </button>
+      </div>
+      <div class="modules-grid">
+        <div class="module-card">
+          <span class="material-symbols-outlined module-icon">grid_view</span>
+          <h3>Exploitations & Parcelles</h3>
+          <p>Gestion multi-sites, assolement et découpage parcellaire.</p>
+        </div>
+        <div class="module-card">
+          <span class="material-symbols-outlined module-icon">agriculture</span>
+          <h3>Activités terrain</h3>
+          <p>Planification des semis, traitements et entretiens.</p>
+        </div>
+        <div class="module-card">
+          <span class="material-symbols-outlined module-icon">science</span>
+          <h3>Intrants & stocks</h3>
+          <p>Inventaire en temps réel et calcul des doses.</p>
+        </div>
+        <div class="module-card">
+          <span class="material-symbols-outlined module-icon">local_shipping</span>
+          <h3>Récoltes</h3>
+          <p>Suivi des tonnages, logistique et stockage.</p>
+        </div>
+        <div class="module-card">
+          <span class="material-symbols-outlined module-icon">bar_chart</span>
+          <h3>Reporting & KPI</h3>
+          <p>Analyses économiques et agronomiques détaillées.</p>
+        </div>
+        <div class="module-card">
+          <span class="material-symbols-outlined module-icon">shield</span>
+          <h3>Sécurité</h3>
+          <p>Gestion des accès utilisateurs et sauvegarde des données.</p>
+        </div>
+        <div class="module-card upcoming">
+          <div class="upcoming-badge">Bientôt</div>
+          <span class="material-symbols-outlined module-icon">sensors</span>
+          <h3>IoT & IA</h3>
+          <p>Connexion capteurs et prédictions intelligentes.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="security-section" id="security">
+    <div class="container security-container">
+      <div class="security-visual">
+        <div class="security-card-main">
+          <div class="blob-accent"></div>
+          <div class="security-content">
+            <div class="status-box">
+              <div class="icon-bg"><span class="material-symbols-outlined">wifi_off</span></div>
+              <div class="status-text">
+                <div class="title">Mode Hors-ligne Actif</div>
+                <div class="sub">Synchronisation en attente...</div>
+              </div>
+              <div class="pulse-dot"></div>
+            </div>
+            <div class="status-box">
+              <div class="icon-bg secondary"><span class="material-symbols-outlined">admin_panel_settings</span></div>
+              <div class="status-text">
+                <div class="title">Accès Sécurisé</div>
+                <div class="sub">Utilisateur : Chef de Culture</div>
+              </div>
+              <div class="tfa-badge">2FA</div>
+            </div>
+          </div>
+          <div class="encryption-info">
+            <div class="encryption-text">
+              <div class="label">Chiffrement</div>
+              <div class="value">AES-256</div>
+            </div>
+            <span class="material-symbols-outlined">lock</span>
+          </div>
+        </div>
+      </div>
+      <div class="security-info">
+        <div class="section-badge">
+          <span class="material-symbols-outlined">verified_user</span>
+          Sécurité & Mobilité
+        </div>
+        <h2>Conçu pour le terrain, sécurisé pour l'entreprise</h2>
+        <p>Vos données sont précieuses. AgriRMS garantit leur intégrité tout en vous offrant la flexibilité nécessaire au travail agricole quotidien.</p>
+        <div class="security-list">
+          <div class="security-item">
+            <div class="item-icon"><span class="material-symbols-outlined">group</span></div>
+            <div class="item-text">
+              <h4>Accès par rôles</h4>
+              <p>Définissez des permissions granulaires pour chaque membre de votre équipe (admin, chef de culture, saisonnier).</p>
+            </div>
+          </div>
+          <div class="security-item">
+            <div class="item-icon"><span class="material-symbols-outlined">fingerprint</span></div>
+            <div class="item-text">
+              <h4>Authentification renforcée</h4>
+              <p>Protection avancée de vos comptes et données sensibles.</p>
+            </div>
+          </div>
+          <div class="security-item">
+            <div class="item-icon"><span class="material-symbols-outlined">signal_cellular_off</span></div>
+            <div class="item-text">
+              <h4>Mode Hors-ligne</h4>
+              <p>Continuez à saisir vos interventions même sans réseau au milieu des champs. Synchronisation automatique.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-section">
+    <div class="container">
+      <div class="cta-card">
+        <div class="cta-bg-svg">
+          <svg preserveAspectRatio="none" viewBox="0 0 100 100">
+            <path d="M0 100 L0 50 Q 25 80 50 50 T 100 50 L 100 100 Z" fill="#4CAF50" fill-opacity="0.1"></path>
+          </svg>
+        </div>
+        <div class="cta-content">
+          <h2>Prêt à digitaliser vos opérations agricoles ?</h2>
+          <p>Rejoignez les exploitants qui optimisent leur production avec AgriRMS.</p>
+          <div class="cta-actions">
+            <button class="btn btn-primary btn-large" routerLink="/auth/login">Se connecter</button>
+            <button class="btn btn-white btn-large" routerLink="/contact">Contactez-nous</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="main-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="logo-container" routerLink="/">
+        <div class="logo-icon small">
+          <span class="material-symbols-outlined">agriculture</span>
+        </div>
+        <span class="logo-text small">AgriRMS</span>
+      </div>
+      <div class="footer-links">
+        <a routerLink="/contact">Contact</a>
+        <a routerLink="/legal/mentions">Mentions légales</a>
+        <a routerLink="/legal/privacy">Politique de confidentialité</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 AgriRMS. Tous droits réservés.</p>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Modal Création de Parcelle AgriRMS</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#4CAF50",
+                        "primary-dark": "#388E3C",
+                        "background-light": "#f5f7f8",
+                        "background-dark": "#101822",
+                        "agri-green": "#E8F5E9",
+                        "agri-soft-red": "#FFEBEE",
+                        "agri-red": "#EF5350",
+                        "accent-green": "#66BB6A"
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+</head>
+<body class="font-display bg-background-light dark:bg-background-dark min-h-screen flex flex-col antialiased selection:bg-primary/20 selection:text-primary relative">
+<nav aria-hidden="true" class="bg-white dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700 h-16 px-6 flex items-center justify-between sticky top-0 z-10 shadow-sm opacity-40 pointer-events-none">
+<div class="flex items-center gap-3">
+<div class="h-9 w-9 bg-primary rounded-lg flex items-center justify-center shadow-md shadow-primary/20">
+<span class="material-symbols-outlined text-white text-[20px]">agriculture</span>
+</div>
+<h1 class="text-slate-900 dark:text-white text-xl font-bold tracking-tight">AgriRMS</h1>
+</div>
+<div class="flex items-center gap-6">
+<div class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-500">
+<a class="hover:text-slate-800 dark:hover:text-slate-200 transition-colors" href="#">Tableau de bord</a>
+<a class="hover:text-slate-800 dark:hover:text-slate-200 transition-colors" href="#">Exploitations</a>
+<a class="text-primary font-bold" href="#">Parcelles</a>
+<a class="hover:text-slate-800 dark:hover:text-slate-200 transition-colors" href="#">Activités</a>
+<a class="hover:text-slate-800 dark:hover:text-slate-200 transition-colors" href="#">Stocks</a>
+<a class="hover:text-slate-800 dark:hover:text-slate-200 transition-colors" href="#">Analyses</a>
+</div>
+<div class="flex items-center gap-3 pl-6 border-l border-slate-200 dark:border-slate-700">
+<button class="relative p-2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 transition-colors rounded-full hover:bg-slate-100 dark:hover:bg-slate-700">
+<span class="material-symbols-outlined text-[24px]">notifications</span>
+<span class="absolute top-2 right-2 h-2 w-2 bg-red-500 rounded-full border border-white dark:border-slate-800"></span>
+</button>
+<div class="h-8 w-8 rounded-full bg-slate-200 overflow-hidden border border-slate-300">
+<img alt="User" class="h-full w-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDuy6R5yRxOYx23pL5VuuZkg9INWM3Bou2qTaxQyJ-Teu3H89nI8SS-uIhYK23Cy5vsJC8rXVP4z-U1lWOdq056DashTs0h6KfDGTMoEcyFhK9DTwJYzm_zyVjFq2Srj3DZ-rjVuUmahEWlDcqvmwVaZTiN7hcyXR31OPIZx_RfN6HrcSV2NO6ZrTaUNjFJHWYLI1Ehm6_aNrFs5XGt5NPYe2dHC46wVjTjwCSgb1ql1WUyzeAnpz1kKgZH4Rt1UOOxOhb_KgEcs2k"/>
+</div>
+</div>
+</div>
+</nav>
+<main aria-hidden="true" class="flex-1 p-6 md:p-8 max-w-7xl mx-auto w-full space-y-6 opacity-40 pointer-events-none">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div>
+<h2 class="text-2xl font-bold text-slate-900 dark:text-white">Gestion des Parcelles</h2>
+<p class="text-sm text-slate-500 dark:text-slate-400">Suivi détaillé et état sanitaire de vos cultures</p>
+</div>
+<div class="flex gap-3">
+<button class="bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700 px-4 py-2 rounded-lg transition-colors flex items-center gap-2 font-medium text-sm shadow-sm">
+<span class="material-symbols-outlined text-[20px]">map</span>
+                Vue Carte
+            </button>
+<button class="bg-primary hover:bg-primary-dark text-white px-4 py-2 rounded-lg transition-colors flex items-center gap-2 font-medium text-sm shadow-md shadow-primary/20">
+<span class="material-symbols-outlined text-[20px]">add</span>
+                Nouvelle parcelle
+            </button>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-800 p-4 rounded-xl shadow-sm border border-slate-200 dark:border-slate-700 flex flex-wrap gap-4 items-center">
+<div class="h-10 w-48 bg-slate-100 rounded"></div>
+<div class="h-10 w-48 bg-slate-100 rounded"></div>
+<div class="h-10 w-full flex-1 bg-slate-100 rounded"></div>
+</div>
+<div class="bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-slate-200 dark:border-slate-700 h-96 flex items-center justify-center">
+<p class="text-slate-400">Contenu de la liste...</p>
+</div>
+</main>
+<div aria-labelledby="modal-title" aria-modal="true" class="fixed inset-0 z-50 overflow-y-auto" role="dialog">
+<div class="flex min-h-screen items-center justify-center p-4 text-center sm:p-0">
+<div aria-hidden="true" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm transition-opacity"></div>
+<div class="relative transform overflow-hidden rounded-2xl bg-white dark:bg-slate-800 text-left shadow-2xl transition-all sm:my-8 sm:w-full sm:max-w-3xl border border-slate-200 dark:border-slate-700">
+<div class="bg-white dark:bg-slate-800 px-6 py-5 border-b border-slate-200 dark:border-slate-700 flex justify-between items-center">
+<div class="flex items-center gap-3">
+<div class="h-10 w-10 bg-agri-green text-primary rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-[24px]">add_location_alt</span>
+</div>
+<div>
+<h3 class="text-xl font-bold leading-6 text-slate-900 dark:text-white" id="modal-title">Ajouter une nouvelle parcelle</h3>
+<p class="text-sm text-slate-500 dark:text-slate-400 mt-0.5">Renseignez les informations de la nouvelle parcelle.</p>
+</div>
+</div>
+<button class="text-slate-400 hover:text-slate-500 dark:hover:text-slate-300 transition-colors" type="button">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<div class="px-6 py-6 space-y-8 bg-white dark:bg-slate-800">
+<form class="space-y-8">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-6">
+<div class="col-span-1 md:col-span-2 pb-2 border-b border-slate-100 dark:border-slate-700 mb-2">
+<h4 class="text-sm font-bold uppercase tracking-wider text-primary flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">info</span>
+                                Détails de la parcelle
+                            </h4>
+</div>
+<div class="col-span-1 md:col-span-2">
+<label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1" for="plot-name">Nom de la parcelle</label>
+<input class="block w-full rounded-lg border-slate-300 dark:border-slate-600 shadow-sm focus:border-primary focus:ring-primary sm:text-sm bg-white dark:bg-slate-900 text-slate-900 dark:text-white py-2.5" id="plot-name" name="plot-name" placeholder="ex: Le Champ du Moulin" type="text"/>
+</div>
+<div class="col-span-1">
+<label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1" for="exploitation">Exploitation parente</label>
+<select class="block w-full rounded-lg border-slate-300 dark:border-slate-600 shadow-sm focus:border-primary focus:ring-primary sm:text-sm bg-white dark:bg-slate-900 text-slate-900 dark:text-white py-2.5" id="exploitation" name="exploitation">
+<option>Sélectionner une exploitation</option>
+<option>Ferme Nord</option>
+<option>Domaine Sud</option>
+<option>Vignoble Est</option>
+</select>
+</div>
+<div class="col-span-1">
+<label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1" for="culture">Culture associée</label>
+<select class="block w-full rounded-lg border-slate-300 dark:border-slate-600 shadow-sm focus:border-primary focus:ring-primary sm:text-sm bg-white dark:bg-slate-900 text-slate-900 dark:text-white py-2.5" id="culture" name="culture">
+<option>Sélectionner une culture</option>
+<option>Blé Tendre</option>
+<option>Maïs</option>
+<option>Colza</option>
+<option>Vigne</option>
+<option>Tournesol</option>
+</select>
+</div>
+<div class="col-span-1 md:col-span-2">
+<label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1" for="season">Saison</label>
+<div class="flex gap-4 items-center">
+<div class="relative flex-1">
+<span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+<span class="material-symbols-outlined text-[18px]">calendar_month</span>
+</span>
+<input class="block w-full pl-10 rounded-lg border-slate-300 dark:border-slate-600 shadow-sm focus:border-primary focus:ring-primary sm:text-sm bg-white dark:bg-slate-900 text-slate-900 dark:text-white py-2.5" id="season" name="season" type="text" value="2024-2025"/>
+</div>
+<div class="text-xs text-slate-500 italic max-w-xs">
+                                    La saison détermine la période d'activité et de récolte associée à cette parcelle.
+                                </div>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 gap-y-6">
+<div class="pb-2 border-b border-slate-100 dark:border-slate-700 mb-2">
+<h4 class="text-sm font-bold uppercase tracking-wider text-primary flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">pentagon</span>
+                                Géométrie &amp; Localisation
+                            </h4>
+</div>
+<div class="flex flex-col md:flex-row gap-6">
+<div class="flex-1 space-y-6">
+<div>
+<label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1" for="area">Superficie estimée (ha)</label>
+<div class="relative rounded-md shadow-sm">
+<input class="block w-full rounded-lg border-slate-300 dark:border-slate-600 pr-12 focus:border-primary focus:ring-primary sm:text-sm bg-white dark:bg-slate-900 text-slate-900 dark:text-white py-2.5" id="area" name="area" placeholder="0.00" type="text"/>
+<div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
+<span class="text-slate-500 sm:text-sm">ha</span>
+</div>
+</div>
+</div>
+<div class="bg-blue-50 dark:bg-blue-900/20 border border-blue-100 dark:border-blue-800 rounded-lg p-4 flex items-start gap-3">
+<span class="material-symbols-outlined text-blue-600 dark:text-blue-400 shrink-0 mt-0.5">info</span>
+<p class="text-xs text-blue-700 dark:text-blue-300 leading-relaxed">
+                                        Vous pouvez saisir la surface manuellement ou utiliser l'outil de dessin pour calculer automatiquement la surface en traçant les contours sur la carte.
+                                    </p>
+</div>
+</div>
+<div class="flex-1">
+<div class="w-full h-48 bg-slate-100 dark:bg-slate-900 rounded-lg border-2 border-dashed border-slate-300 dark:border-slate-600 flex flex-col items-center justify-center relative overflow-hidden group hover:border-primary transition-colors cursor-pointer">
+<div class="absolute inset-0 opacity-40 group-hover:opacity-60 transition-opacity bg-[url('https://maps.googleapis.com/maps/api/staticmap?center=47.2,2.5&amp;zoom=13&amp;size=400x200&amp;sensor=false&amp;visual_refresh=true&amp;style=feature:all|element:labels|visibility:off&amp;style=feature:landscape|element:geometry|color:0xf5f5f5&amp;style=feature:water|element:geometry|color:0xc9c9c9')] bg-cover bg-center"></div>
+<div class="relative z-10 flex flex-col items-center gap-2">
+<div class="h-10 w-10 bg-white dark:bg-slate-800 rounded-full flex items-center justify-center shadow-sm text-primary">
+<span class="material-symbols-outlined">draw</span>
+</div>
+<button class="text-sm font-semibold text-primary hover:text-primary-dark underline decoration-2 underline-offset-2" type="button">Dessiner sur la carte</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</form>
+</div>
+<div class="bg-slate-50 dark:bg-slate-900/50 px-6 py-4 flex flex-row-reverse gap-3 border-t border-slate-200 dark:border-slate-700">
+<button class="inline-flex w-full justify-center rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-primary-dark sm:ml-3 sm:w-auto transition-colors gap-2 items-center" type="button">
+<span class="material-symbols-outlined text-[18px]">save</span>
+                    Enregistrer la parcelle
+                </button>
+<button class="mt-3 inline-flex w-full justify-center rounded-lg bg-white dark:bg-slate-800 px-4 py-2.5 text-sm font-semibold text-slate-700 dark:text-slate-200 shadow-sm ring-1 ring-inset ring-slate-300 dark:ring-slate-600 hover:bg-slate-50 dark:hover:bg-slate-700 sm:mt-0 sm:w-auto transition-colors" type="button">
+                    Annuler
+                </button>
+</div>
+</div>
+</div>
+</div>
+
+</body></html>

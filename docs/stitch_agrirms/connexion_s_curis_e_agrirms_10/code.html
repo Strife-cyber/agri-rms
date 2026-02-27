@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Mot de passe oublié - Étape 3</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#4CAF50","primary-dark": "#388E3C","background-light": "#f5f7f8",
+                        "background-dark": "#101822",
+                        "agri-green": "#E8F5E9",},
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+</head>
+<body class="font-display bg-agri-green dark:bg-background-dark min-h-screen flex flex-col items-center justify-center p-4 antialiased selection:bg-primary/20 selection:text-primary">
+<div class="w-full max-w-[480px] flex flex-col items-center">
+<div class="mb-8 flex flex-col items-center justify-center">
+<div class="h-16 w-16 bg-primary rounded-xl flex items-center justify-center shadow-lg shadow-primary/30 mb-4">
+<span class="material-symbols-outlined text-white text-[32px]">agriculture</span>
+</div>
+<h1 class="text-slate-900 dark:text-slate-100 text-2xl font-bold tracking-tight">AgriRMS</h1>
+</div>
+<div class="w-full bg-white dark:bg-slate-800 rounded-xl shadow-xl overflow-hidden border border-slate-100 dark:border-slate-700">
+<div class="h-32 w-full bg-cover bg-center relative" data-alt="Modern agricultural field landscape with clear sky" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBJWlOB89b2NMw2YQCMZCMJBhoCJFzFrjRkRhFmNraYDdsEQJmNrEv9s_CTj_BGVC72nzxUu3Jb_gTF-YyG5vyIqR1pjXNcJB47SMi_WCEqObqwoo0ivXCKCEF8duFc2mVmOQUm2P3F_guMa-jCLD0_qF6Kg4-uo-aCjRQN1tpOtFTYepp13DLgT1uLfmE3npOoXCsereA1c-sc8K-F6oECYpg0v2BVB70JUY07g2THmRSE-QChsrHdhppqR4iYJ0b0iHnA3YEHoTk');">
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+<div class="absolute bottom-4 left-6">
+<h2 class="text-white text-lg font-bold leading-tight drop-shadow-md">Réinitialisation</h2>
+<p class="text-slate-200 text-sm font-medium drop-shadow-md">Étape 3 sur 3</p>
+</div>
+</div>
+<div class="p-8 pt-6">
+<h2 class="text-slate-900 dark:text-white text-xl font-bold leading-tight text-center mb-2">
+                    Créer un nouveau mot de passe
+                </h2>
+<p class="text-slate-500 dark:text-slate-400 text-sm text-center mb-6">
+                    Veuillez choisir un mot de passe sécurisé pour protéger votre compte.
+                </p>
+<form class="flex flex-col gap-5">
+<div class="flex flex-col gap-1.5">
+<label class="text-slate-900 dark:text-slate-200 text-sm font-semibold" for="new-password">
+                            Nouveau mot de passe
+                        </label>
+<div class="relative group">
+<span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400 group-focus-within:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">lock_reset</span>
+</span>
+<input class="form-input block w-full rounded-lg border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:border-primary focus:ring-primary pl-10 pr-10 h-11 text-sm shadow-sm transition-colors" id="new-password" placeholder="••••••••" type="password"/>
+<button class="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 focus:outline-none" type="button">
+<span class="material-symbols-outlined text-[20px]">visibility</span>
+</button>
+</div>
+<div class="mt-1 flex gap-1 h-1 w-full">
+<div class="h-full w-1/4 rounded-full bg-primary"></div>
+<div class="h-full w-1/4 rounded-full bg-primary"></div>
+<div class="h-full w-1/4 rounded-full bg-primary"></div>
+<div class="h-full w-1/4 rounded-full bg-slate-200 dark:bg-slate-700"></div>
+</div>
+<p class="text-xs text-primary-dark font-medium mt-0.5">Fort</p>
+<ul class="mt-1 space-y-1">
+<li class="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
+<span class="material-symbols-outlined text-[14px] text-primary">check_circle</span>
+                                8 caractères minimum
+                            </li>
+<li class="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
+<span class="material-symbols-outlined text-[14px] text-primary">check_circle</span>
+                                Au moins 1 chiffre
+                            </li>
+<li class="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
+<span class="material-symbols-outlined text-[14px] text-slate-300 dark:text-slate-600">radio_button_unchecked</span>
+                                Au moins 1 majuscule
+                            </li>
+</ul>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="text-slate-900 dark:text-slate-200 text-sm font-semibold" for="confirm-password">
+                            Confirmer le mot de passe
+                        </label>
+<div class="relative group">
+<span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400 group-focus-within:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">lock</span>
+</span>
+<input class="form-input block w-full rounded-lg border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:border-primary focus:ring-primary pl-10 pr-10 h-11 text-sm shadow-sm transition-colors" id="confirm-password" placeholder="••••••••" type="password"/>
+<button class="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 focus:outline-none" type="button">
+<span class="material-symbols-outlined text-[20px]">visibility</span>
+</button>
+</div>
+</div>
+<div class="flex flex-col gap-3 mt-2">
+<button class="w-full bg-primary hover:bg-primary-dark text-white font-bold py-3 px-4 rounded-lg shadow-md shadow-green-500/20 hover:shadow-lg hover:shadow-green-500/30 transition-all duration-200 flex items-center justify-center gap-2" type="button">
+                            Mettre à jour
+                            <span class="material-symbols-outlined text-[20px]">check</span>
+</button>
+<button class="w-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-600 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700 font-semibold py-2.5 px-4 rounded-lg transition-colors duration-200" type="button">
+                            Annuler
+                        </button>
+</div>
+</form>
+</div>
+<div class="bg-slate-50 dark:bg-slate-900/50 border-t border-slate-100 dark:border-slate-700 py-3 px-6 flex items-center justify-center gap-2 text-slate-400 dark:text-slate-500 text-xs">
+<span class="material-symbols-outlined text-[14px]">lock</span>
+<span>Connexion sécurisée SSL</span>
+</div>
+</div>
+<div class="mt-8 text-center space-y-2">
+<p class="text-slate-500 dark:text-slate-400 text-sm font-medium flex items-center justify-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-primary">verified_user</span>
+                Sécurité renforcée
+            </p>
+<p class="text-slate-400 dark:text-slate-500 text-xs">
+                v1.0.4 • © 2024 AgriRMS • Tous droits réservés
+            </p>
+</div>
+</div>
+</body></html>

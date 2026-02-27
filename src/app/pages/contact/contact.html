@@ -1,0 +1,212 @@
+<header class="main-header">
+  <div class="header-container">
+    <div class="logo-group">
+      <div class="logo-icon">
+        <span class="material-symbols-outlined">agriculture</span>
+      </div>
+      <h1 class="logo-text">AgriRMS</h1>
+    </div>
+    <nav class="desktop-nav">
+      <a routerLink="/">Accueil</a>
+      <a href="#">Fonctionnalités</a>
+      <a href="#">Modules</a>
+      <a href="#">Sécurité</a>
+      <a class="active" routerLink="/contact">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <button class="btn btn-outline hide-mobile" routerLink="/signup">Créer un compte</button>
+      <button class="btn btn-primary">Se connecter</button>
+    </div>
+  </div>
+</header>
+
+<main class="contact-page">
+  <section class="hero-section">
+    <div class="blob-1"></div>
+    <div class="blob-2"></div>
+    <div class="container">
+      <div class="hero-content">
+        <div class="badge">
+          <span class="dot"></span>
+          Support & Commercial
+        </div>
+        <h2>Parlons de votre <span class="highlight">exploitation</span></h2>
+        <p>Une question sur nos modules ? Besoin d'une démo personnalisée ? Notre équipe d'experts agronomes est à votre écoute.</p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="info-column">
+          <div class="info-card">
+            <h3>
+              <span class="material-symbols-outlined">contacts</span>
+              Nos coordonnées
+            </h3>
+            <div class="info-items">
+              <div class="info-item">
+                <div class="icon-box">
+                  <span class="material-symbols-outlined">mail</span>
+                </div>
+                <div class="content">
+                  <p class="label">Email</p>
+                  <a href="mailto:contact@agrirms.com" class="value">contact@agrirms.com</a>
+                  <p class="subtext">Réponse sous 24h ouvrées</p>
+                </div>
+              </div>
+              <div class="info-item">
+                <div class="icon-box">
+                  <span class="material-symbols-outlined">phone_in_talk</span>
+                </div>
+                <div class="content">
+                  <p class="label">Téléphone</p>
+                  <a href="tel:+33123456789" class="value">+33 1 23 45 67 89</a>
+                  <p class="subtext">Lun-Ven, 9h-18h</p>
+                </div>
+              </div>
+              <div class="info-item">
+                <div class="icon-box">
+                  <span class="material-symbols-outlined">location_on</span>
+                </div>
+                <div class="content">
+                  <p class="label">Siège social</p>
+                  <p class="value">15 Rue de la Moisson<br>75012 Paris, France</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="support-cta">
+            <div class="cta-overlay"></div>
+            <h3>Support Technique</h3>
+            <p>Déjà client ? Accédez à votre espace support pour une prise en charge prioritaire.</p>
+            <button class="btn btn-white">
+              Accéder au centre d'aide
+              <span class="material-symbols-outlined">open_in_new</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="form-column">
+          <div class="form-card">
+            <form class="contact-form">
+              <div class="grid-row">
+                <div class="form-group">
+                  <label for="name">Nom complet</label>
+                  <div class="input-with-icon">
+                    <span class="material-symbols-outlined icon">person</span>
+                    <input type="text" id="name" placeholder="Jean Dupont" class="form-control" required>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="email">Adresse email</label>
+                  <div class="input-with-icon">
+                    <span class="material-symbols-outlined icon">mail</span>
+                    <input type="email" id="email" placeholder="jean@exploitation.fr" class="form-control" required>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="subject">Sujet</label>
+                <div class="select-with-icon">
+                  <span class="material-symbols-outlined icon-left">chat_bubble_outline</span>
+                  <select id="subject" class="form-control">
+                    <option value="">Sélectionnez un sujet</option>
+                    <option value="demo">Demande de démonstration</option>
+                    <option value="quote">Devis personnalisé</option>
+                    <option value="partnership">Partenariat</option>
+                    <option value="other">Autre demande</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="message">Message</label>
+                <div class="textarea-with-icon">
+                  <span class="material-symbols-outlined icon">edit</span>
+                  <textarea id="message" placeholder="Décrivez votre besoin ou votre exploitation..." class="form-control"></textarea>
+                </div>
+              </div>
+
+              <div class="privacy-agreement">
+                <input type="checkbox" id="privacy">
+                <label for="privacy">
+                  J'accepte la <a href="#">politique de confidentialité</a> et le traitement de mes données.
+                </label>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-large">
+                Envoyer le message
+                <span class="material-symbols-outlined">send</span>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq-section">
+    <div class="container-narrow">
+      <h2>Questions fréquentes</h2>
+      <div class="accordion">
+        <details class="accordion-item">
+          <summary>
+            Combien coûte AgriRMS ?
+            <span class="material-symbols-outlined toggle">expand_more</span>
+          </summary>
+          <div class="accordion-content">
+            Nos tarifs sont adaptés à la taille de votre exploitation et aux modules choisis. Contactez-nous pour un devis personnalisé adapté à vos hectares et cultures.
+          </div>
+        </details>
+        <details class="accordion-item">
+          <summary>
+            Est-ce que l'application fonctionne sans internet ?
+            <span class="material-symbols-outlined toggle">expand_more</span>
+          </summary>
+          <div class="accordion-content">
+            Oui, tout à fait ! AgriRMS dispose d'un mode hors-ligne complet. Vous pouvez saisir vos données dans les champs sans réseau, elles seront synchronisées automatiquement dès que vous retrouverez une connexion.
+          </div>
+        </details>
+        <details class="accordion-item">
+          <summary>
+            Puis-je importer mes données existantes ?
+            <span class="material-symbols-outlined toggle">expand_more</span>
+          </summary>
+          <div class="accordion-content">
+            Absolument. Nous proposons des outils d'import pour les fichiers Excel, CSV et même depuis certains logiciels concurrents. Notre équipe support peut vous assister dans cette migration.
+          </div>
+        </details>
+        <details class="accordion-item">
+          <summary>
+            Mes données sont-elles sécurisées ?
+            <span class="material-symbols-outlined toggle">expand_more</span>
+          </summary>
+          <div class="accordion-content">
+            La sécurité est notre priorité. Vos données sont hébergées sur des serveurs sécurisés en Europe, chiffrées et sauvegardées quotidiennement. Vous restez seul propriétaire de vos données.
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="main-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-logo">
+        <div class="logo-icon-small">
+          <span class="material-symbols-outlined">agriculture</span>
+        </div>
+        <span class="logo-text">AgriRMS</span>
+      </div>
+      <nav class="footer-nav">
+        <a href="#">Contact</a>
+        <a href="#">Mentions légales</a>
+        <a href="#">Politique de confidentialité</a>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 AgriRMS. Tous droits réservés.</p>
+    </div>
+  </div>
+</footer>
