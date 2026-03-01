@@ -40,3 +40,78 @@ body {
   background: rgba($primary, 0.2);
   color: $primary;
 }
+
+// Shared Layout
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+
+  @media (min-width: 1024px) {
+    padding: 0 2rem;
+  }
+}
+
+// Buttons
+.btn {
+  padding: 0.625rem 1.25rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  border: none;
+  font-family: inherit;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+
+  &.btn-primary {
+    background-color: $primary;
+    color: $white;
+    box-shadow: 0 10px 15px -3px rgba($primary, 0.3);
+
+    &:hover {
+      background-color: $primary-dark;
+    }
+  }
+
+  &.btn-outline {
+    background-color: transparent;
+    color: $primary;
+    border: 2px solid rgba($primary, 0.2);
+
+    &:hover {
+      background-color: rgba($primary, 0.05);
+    }
+  }
+
+  &.btn-white {
+    background-color: $white;
+    color: $slate-700;
+    border: 1px solid $slate-200;
+
+    &:hover {
+      background-color: $slate-50;
+      border-color: $slate-300;
+    }
+  }
+
+  &.btn-large {
+    padding: 1rem 2rem;
+    font-size: 1rem;
+    border-radius: 0.75rem;
+
+    &:hover {
+      transform: translateY(-2px);
+    }
+  }
+}
+
+.hide-mobile {
+  display: none;
+  @media (min-width: 768px) {
+    display: block;
+  }
+}

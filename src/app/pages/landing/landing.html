@@ -1,22 +1,4 @@
-<header class="main-header">
-  <div class="logo-container" routerLink="/">
-    <div class="logo-icon">
-      <span class="material-symbols-outlined">agriculture</span>
-    </div>
-    <h1 class="logo-text">AgriRMS</h1>
-  </div>
-  <nav class="main-nav">
-    <a class="nav-link active" routerLink="/">Accueil</a>
-    <a class="nav-link" routerLink="/features">Fonctionnalités</a>
-    <a class="nav-link" routerLink="/modules">Modules</a>
-    <a class="nav-link" routerLink="/security">Sécurité</a>
-    <a class="nav-link" routerLink="/contact">Contact</a>
-  </nav>
-  <div class="header-actions">
-    <button class="btn btn-outline hide-mobile" routerLink="/signup">Créer un compte</button>
-    <button class="btn btn-primary" routerLink="/login">Se connecter</button>
-  </div>
-</header>
+<app-public-header />
 
 <main>
   <section class="hero-section">
@@ -296,23 +278,4 @@
   </section>
 </main>
 
-<footer class="main-footer">
-  <div class="container">
-    <div class="footer-top">
-      <div class="logo-container" routerLink="/">
-        <div class="logo-icon small">
-          <span class="material-symbols-outlined">agriculture</span>
-        </div>
-        <span class="logo-text small">AgriRMS</span>
-      </div>
-      <div class="footer-links">
-        <a routerLink="/contact">Contact</a>
-        <a routerLink="/legal/mentions">Mentions légales</a>
-        <a routerLink="/legal/privacy">Politique de confidentialité</a>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <p>© 2024 AgriRMS. Tous droits réservés.</p>
-    </div>
-  </div>
-</footer>
+<app-public-footer />

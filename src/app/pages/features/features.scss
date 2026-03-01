@@ -1,17 +1,5 @@
 @import '../../../styles.scss';
 
-// Import shared layout/header/footer styles from contact if needed, 
-// but here I'll just define the specific feature page styles.
-
-.container {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 0 1.5rem;
-}
-
-// Reuse header/footer styles from contact
-@import '../contact/contact.scss';
-
 .features-page {
   .hero-section {
     padding: 5rem 0;
@@ -40,7 +28,9 @@
         color: $slate-900;
         margin-bottom: 1.5rem;
 
-        .highlight { color: $primary; }
+        .highlight {
+          color: $primary;
+        }
       }
 
       p {
@@ -56,7 +46,7 @@
 
     .features-list {
       display: grid;
-      grid-template-cols: repeat(auto-fit, minmax(280px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
       gap: 2rem;
     }
 
@@ -66,7 +56,9 @@
       border: 1px solid $slate-100;
       border-radius: 1.5rem;
       box-shadow: 0 10px 15px -3px rgba($slate-200, 0.3);
-      transition: transform 0.2s, box-shadow 0.2s;
+      transition:
+        transform 0.2s,
+        box-shadow 0.2s;
 
       &:hover {
         transform: translateY(-5px);
@@ -82,12 +74,23 @@
         justify-content: center;
         margin-bottom: 1.5rem;
 
-        span { font-size: 28px; color: white; }
+        span {
+          font-size: 28px;
+          color: white;
+        }
 
-        &.purple { background: #9c27b0; }
-        &.blue { background: #2196f3; }
-        &.green { background: #4caf50; }
-        &.orange { background: #ff9800; }
+        &.purple {
+          background: #9c27b0;
+        }
+        &.blue {
+          background: #2196f3;
+        }
+        &.green {
+          background: #4caf50;
+        }
+        &.orange {
+          background: #ff9800;
+        }
       }
 
       h3 {

@@ -1,0 +1,19 @@
+<header class="main-header">
+  <div class="logo-container" routerLink="/">
+    <div class="logo-icon">
+      <span class="material-symbols-outlined">agriculture</span>
+    </div>
+    <h1 class="logo-text">AgriRMS</h1>
+  </div>
+  <nav class="main-nav">
+    <a class="nav-link" routerLink="/" [routerLinkActiveOptions]="{ exact: true }" routerLinkActive="active">Accueil</a>
+    <a class="nav-link" routerLink="/features" routerLinkActive="active">Fonctionnalités</a>
+    <a class="nav-link" routerLink="/modules" routerLinkActive="active">Modules</a>
+    <a class="nav-link" routerLink="/security" routerLinkActive="active">Sécurité</a>
+    <a class="nav-link" routerLink="/contact" routerLinkActive="active">Contact</a>
+  </nav>
+  <div class="header-actions">
+    <button class="btn btn-outline hide-mobile" routerLink="/signup">Créer un compte</button>
+    <button class="btn btn-primary" routerLink="/login">Se connecter</button>
+  </div>
+</header>
