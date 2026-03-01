@@ -116,9 +116,9 @@
                 <label for="password">Mot de passe</label>
                 <div class="input-with-icon-right">
                   <span class="material-symbols-outlined icon-left">lock</span>
-                  <input type="password" id="password" formControlName="password" placeholder="••••••••" class="form-control">
-                  <button type="button" class="icon-toggle">
-                    <span class="material-symbols-outlined">visibility</span>
+                  <input [type]="showPassword() ? 'text' : 'password'" id="password" formControlName="password" placeholder="••••••••" class="form-control">
+                  <button type="button" class="icon-toggle" (click)="togglePassword()">
+                    <span class="material-symbols-outlined">{{ showPassword() ? 'visibility_off' : 'visibility' }}</span>
                   </button>
                 </div>
                 <div class="password-strength">

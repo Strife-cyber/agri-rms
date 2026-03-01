@@ -31,20 +31,35 @@ export class SignupComponent {
 
   isLoading = signal(false);
   errorMessage = signal<string | null>(null);
+  showPassword = signal(false);
+
+  togglePassword(): void {
+    this.showPassword.update(v => !v);
+  }
 
   onSubmit(): void {
     if (this.signupForm.invalid) return;
 
+    const data = this.signupForm.getRawValue();
+    if (data.password !== data.confirm_password) {
+      this.errorMessage.set('Les mots de passe ne correspondent pas.');
+      return;
+    }
+
     this.isLoading.set(true);
     this.errorMessage.set(null);
 
-    this.authService.register(this.signupForm.getRawValue()).subscribe({
+    this.authService.register(data).subscribe({
       next: () => {
         this.router.navigate(['/login']);
       },
       error: (err) => {
         this.isLoading.set(false);
-        this.errorMessage.set('Erreur lors de l\'inscription. Veuillez réessayer.');
+        if (err.message === 'User already exists') {
+          this.errorMessage.set('Cet email est déjà utilisé.');
+        } else {
+          this.errorMessage.set('Erreur lors de l\'inscription. Veuillez réessayer.');
+        }
       }
     });
   }

@@ -1,49 +1,175 @@
 <app-public-header />
 
 <main class="features-page">
-  <!-- Reuse structure from other public pages -->
+  <!-- Hero Section -->
   <section class="hero-section">
-    <div class="blob-1"></div>
     <div class="container">
-      <div class="hero-content">
-        <div class="badge">Innovation Agricole</div>
-        <h2>Des outils puissants pour une <span class="highlight">agriculture de précision</span></h2>
-        <p>AgriRMS vous accompagne dans la transformation digitale de votre exploitation avec des fonctionnalités pensées pour le terrain.</p>
+      <div class="badge">Solutions agricoles intégrées</div>
+      <h1 class="hero-title">Fonctionnalités au service de <span class="highlight">votre productivité</span></h1>
+      <p class="hero-subtitle">Découvrez une suite d'outils puissants conçus pour simplifier la gestion quotidienne de votre exploitation, du champ au bureau.</p>
+    </div>
+  </section>
+
+  <!-- Features Grid Section -->
+  <section class="features-grid-section">
+    <div class="container">
+      <div class="features-grid">
+        <!-- Feature 1: Cartographie GPS -->
+        <div class="feature-card">
+          <div class="card-header">
+            <div class="icon-box">
+              <span class="material-symbols-outlined">satellite_alt</span>
+            </div>
+            <div class="bg-illustration">
+              <span class="material-symbols-outlined">map</span>
+            </div>
+          </div>
+          <h3>Cartographie GPS</h3>
+          <p>Visualisez vos parcelles avec une précision satellite. Délimitez vos zones de culture, importez des fichiers cadastraux et suivez la position de vos engins en temps réel pour optimiser vos itinéraires.</p>
+          <ul class="feature-list">
+            <li><span class="material-symbols-outlined check">check_circle</span> Découpage parcellaire précis</li>
+            <li><span class="material-symbols-outlined check">check_circle</span> Import shapefile & KML</li>
+            <li><span class="material-symbols-outlined check">check_circle</span> Calcul de surfaces automatique</li>
+          </ul>
+        </div>
+
+        <!-- Feature 2: Journal de bord automatisé -->
+        <div class="feature-card">
+          <div class="card-header">
+            <div class="icon-box">
+              <span class="material-symbols-outlined">edit_note</span>
+            </div>
+            <div class="bg-illustration">
+              <span class="material-symbols-outlined">description</span>
+            </div>
+          </div>
+          <h3>Journal de bord automatisé</h3>
+          <p>Fini la saisie papier. Enregistrez chaque intervention (semis, traitement, récolte) directement depuis votre smartphone. Génération automatique du registre phytosanitaire réglementaire.</p>
+          <ul class="feature-list">
+            <li><span class="material-symbols-outlined check">check_circle</span> Saisie vocale rapide</li>
+            <li><span class="material-symbols-outlined check">check_circle</span> Conformité réglementaire</li>
+            <li><span class="material-symbols-outlined check">check_circle</span> Historique complet des cultures</li>
+          </ul>
+        </div>
+
+        <!-- Feature 3: Gestion des stocks intelligents -->
+        <div class="feature-card">
+          <div class="card-header">
+            <div class="icon-box">
+              <span class="material-symbols-outlined">warehouse</span>
+            </div>
+            <div class="bg-illustration">
+              <span class="material-symbols-outlined">inventory_2</span>
+            </div>
+          </div>
+          <h3>Gestion des stocks intelligents</h3>
+          <p>Suivez vos intrants (semences, engrais, phytos) en temps réel. Le système décrémente automatiquement les stocks en fonction de vos interventions et vous alerte avant la rupture.</p>
+          <ul class="feature-list">
+            <li><span class="material-symbols-outlined check">check_circle</span> Inventaire en temps réel</li>
+            <li><span class="material-symbols-outlined check">check_circle</span> Alertes de seuil bas</li>
+            <li><span class="material-symbols-outlined check">check_circle</span> Valorisation des stocks</li>
+          </ul>
+        </div>
+
+        <!-- Feature 4: Analyses météo intégrées -->
+        <div class="feature-card">
+          <div class="card-header">
+            <div class="icon-box">
+              <span class="material-symbols-outlined">thunderstorm</span>
+            </div>
+            <div class="bg-illustration">
+              <span class="material-symbols-outlined">cloud</span>
+            </div>
+          </div>
+          <h3>Analyses météo intégrées</h3>
+          <p>Planifiez vos travaux en fonction des prévisions hyper-locales. Accédez aux données de pluviométrie, température du sol et hygrométrie pour décider du meilleur moment pour traiter ou semer.</p>
+          <ul class="feature-list">
+            <li><span class="material-symbols-outlined check">check_circle</span> Radar de pluie à 3h</li>
+            <li><span class="material-symbols-outlined check">check_circle</span> Fenêtres de traitement optimales</li>
+            <li><span class="material-symbols-outlined check">check_circle</span> Connexion stations météo</li>
+          </ul>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- Features Grid -->
-  <section class="features-grid-section">
+  <!-- Sync Section -->
+  <section class="sync-section">
+    <div class="container sync-container">
+      <div class="sync-content">
+        <div class="small-badge">
+          <span class="material-symbols-outlined">signal_cellular_alt_1_bar</span>
+          Mode Déconnecté
+        </div>
+        <h2>Synchronisation Hors-ligne Transparente</h2>
+        <p>L'agriculture se passe souvent loin des antennes 4G. AgriRMS est conçu "Offline-First". Travaillez au milieu de vos champs sans connexion : vos données sont sauvegardées localement et synchronisées automatiquement dès que le réseau est retrouvé.</p>
+        
+        <div class="sync-feature">
+          <div class="icon-bg green">
+            <span class="material-symbols-outlined">analytics</span>
+          </div>
+          <div class="text">
+            <h4>Pas de perte de données</h4>
+            <p>Tout ce que vous saisissez est instantanément sécurisé sur votre appareil.</p>
+          </div>
+        </div>
+
+        <div class="sync-feature">
+          <div class="icon-bg green">
+            <span class="material-symbols-outlined">bolt</span>
+          </div>
+          <div class="text">
+            <h4>Performance native</h4>
+            <p>Une interface fluide et rapide, même avec des milliers de parcelles chargées.</p>
+          </div>
+        </div>
+
+        <button class="btn btn-primary btn-icon">
+          En savoir plus sur la technologie
+          <span class="material-symbols-outlined">arrow_forward</span>
+        </button>
+      </div>
+
+      <div class="sync-visual">
+        <div class="sync-card">
+          <div class="sync-main-icon">
+            <span class="material-symbols-outlined">sync</span>
+          </div>
+          <div class="status-indicator">
+            <div class="status-row">
+              <span class="dot orange"></span>
+              <div class="status-text">
+                <span class="label">STATUT RÉSEAU</span>
+                <span class="value">Mode Hors-ligne</span>
+              </div>
+              <span class="material-symbols-outlined network-off">wifi_off</span>
+            </div>
+            <div class="status-row">
+              <span class="dot green"></span>
+              <div class="status-text">
+                <span class="label">CLOUD</span>
+                <span class="value">Synchronisé</span>
+              </div>
+              <span class="material-symbols-outlined cloud-done">check_circle</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta-section">
     <div class="container">
-      <div class="features-list">
-        <div class="feature-item">
-          <div class="icon-box purple">
-            <span class="material-symbols-outlined">map</span>
-          </div>
-          <h3>Cartographie Avancée</h3>
-          <p>Visualisez vos parcelles en haute résolution, suivez les indices de végétation et gérez vos bordures avec précision.</p>
-        </div>
-        <div class="feature-item">
-          <div class="icon-box blue">
-            <span class="material-symbols-outlined">history</span>
-          </div>
-          <h3>Historique Illimité</h3>
-          <p>Conservez toutes vos données culturales année après année pour une traçabilité parfaite et une analyse long-terme.</p>
-        </div>
-        <div class="feature-item">
-          <div class="icon-box green">
-            <span class="material-symbols-outlined">sensors</span>
-          </div>
-          <h3>Connecteurs IoT</h3>
-          <p>Intégrez vos stations météo, sondes capacitives et capteurs de cuves pour un monitoring en temps réel.</p>
-        </div>
-        <div class="feature-item">
-          <div class="icon-box orange">
-            <span class="material-symbols-outlined">speed</span>
-          </div>
-          <h3>Indicateurs Temps Réel</h3>
-          <p>Suivez vos KPIs critiques (rendements, marges, stocks) via des tableaux de bord dynamiques mis à jour en direct.</p>
+      <div class="cta-card">
+        <div class="cta-content">
+          <h2>Prêt à digitaliser vos opérations agricoles ?</h2>
+          <p>Rejoignez les exploitants qui optimisent leur production avec AgriRMS.</p>
+                  <div class="cta-actions">
+                    <button class="btn btn-primary" routerLink="/signup">Démarrer l'essai gratuit</button>
+                    <button class="btn btn-white" routerLink="/contact">Parler à un expert</button>
+                  </div>
+          
         </div>
       </div>
     </div>
